@@ -7,8 +7,8 @@
  * metrics and no credentials that those pages don't state. Where a line
  * paraphrases rather than restates, the comment beside it says so.
  *
- * DRAFT for Jeremy's review — particularly how specifically to name current
- * and past employers on a commercial site.
+ * Confirmed by Jeremy on 2026-12-04: the Department of Families may be named,
+ * and the company name may be described as inspired by the 2004 forum.
  */
 
 export interface Milestone {
@@ -40,7 +40,7 @@ export const experience: Milestone[] = [
     title: 'A forum called Effuse',
     // scootr.ca: 2004 launched the "Effuse" web-standards forum.
     detail:
-      'Launched Effuse, a community forum about web standards, the practice of building sites that work properly in every browser.',
+      'Launched Effuse, a community forum about web standards, the practice of building sites that work properly in every browser. Effuse Labs’ name is inspired by it.',
   },
   {
     when: '2012–2018',
@@ -66,7 +66,7 @@ export const experience: Milestone[] = [
     // Résumé: Web Coordinator (Acting, then permanent), Government of
     // Manitoba — WCAG compliance, UX, content architecture, graphic design.
     detail:
-      'Web Coordinator for a Manitoba government department: public-facing pages, held to modern accessibility and usability standards, and the content architecture behind them.',
+      'Web Coordinator for the Government of Manitoba’s Department of Families: public-facing pages, held to modern accessibility and usability standards, and the content architecture behind them.',
   },
   {
     when: '2025',
