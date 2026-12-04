@@ -38,10 +38,10 @@ const config: Config = {
 
         // Lumina — the product
         'lumina-gold': product.lumina.gold,
-        'lumina-coral': product.lumina.coral,
-        'lumina-teal': product.lumina.deepTeal,
+        'lumina-gold-deep': product.lumina.goldDeep,
+        'lumina-ink': product.lumina.ink,
         'lumina-gradient-start': product.lumina.gold,
-        'lumina-gradient-end': product.lumina.coral,
+        'lumina-gradient-end': product.lumina.goldDeep,
 
         // Dark canvas. The site is dark-first; these are the surfaces the
         // luminous work is poured onto.

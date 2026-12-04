@@ -2,7 +2,13 @@
 
 **Version:** 1.0 (Product Brand)
 **Date:** August 15, 2025
-**Status:** Finalized
+**Status:** Superseded for colour and mark
+
+> Lumina's rebuild replaced this guide's gold-to-coral palette and logo with
+> gold on ink and the First Light mark (effuselabs/lumina `docs/PLAN.md`,
+> direction P2 and #144, both decided by Jeremy in October 2026). The values
+> this site uses are in `lib/design/tokens.ts` under `product.lumina`. Lumina's
+> own `docs/visual-language.md` is the current reference.
 
 ---
 

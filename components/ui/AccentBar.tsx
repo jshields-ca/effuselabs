@@ -41,7 +41,7 @@ export const AccentBar: React.FC<AccentBarProps> = ({
   const variantClasses: Record<AccentBarVariant, string> = {
     effuse: 'bg-gradient-to-r from-effuse-teal to-effuse-gold',
     teal: 'bg-effuse-teal',
-    lumina: 'bg-gradient-to-r from-lumina-gold to-lumina-coral',
+    lumina: 'bg-gradient-to-r from-lumina-gold to-lumina-gold-deep',
   }
 
   const positionClasses = {
