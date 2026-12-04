@@ -49,8 +49,8 @@ export const shareCards = {
   },
   about: {
     eyebrow: 'About Effuse Labs',
-    title: 'Software you own, and a web presence that works',
-    alt: 'About Effuse Labs — Software you own, and a web presence that works',
+    title: 'Good software shouldn’t be a privilege',
+    alt: 'About Effuse Labs — Good software shouldn’t be a privilege',
     variant: 'effuse',
   },
   lumina: {

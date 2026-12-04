@@ -9,53 +9,37 @@ import {
   Reveal,
   Text,
 } from '@/components/ui'
+import { principles, proofs } from '@/content/about'
+import { brandAndWebService, selfHostingService } from '@/content/services'
+import { repos } from '@/content/site'
 import { pageMetadata } from '@/lib/metadata'
-import { KeyRound, MessageSquareText, ShieldCheck, Wrench } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 /*
- * Draft copy throughout, per the placeholder-content policy in
- * docs/ROADMAP.md — this page exists so the site has a real destination for
- * "who is Effuse Labs," not because the words below are final. Jeremy's own
- * account of the company, in his own words, is stage-6 copywriting work.
+ * About is about the firm: what it believes, and how a visitor can check.
+ *
+ * It used to be four sections that mostly repeated the homepage and the
+ * service pages (what we do, the founder, a grid of client commitments).
+ * Jeremy asked for it to centre on Effuse Labs' ethos instead: open source,
+ * tools for everyone, small business, accessibility, learning, and
+ * AI-assisted development. The copy was drafted and reviewed with him
+ * before it was built (2026-12-04); see content/about.ts for the corrections
+ * that review made, and docs/VOICE.md for the voice.
+ *
+ * The commitments grid is gone, not lost: "you own it outright" and
+ * "accessible by default" are principles here now, and "self-hosted, not
+ * self-managed" is what the self-hosting page leads with.
  */
 export const metadata: Metadata = pageMetadata({
   title: 'About — Effuse Labs',
   description:
-    'Effuse Labs is a Winnipeg-based software firm building open-source, accessible tools for small businesses — and setting up and managing self-hosted software so businesses can own their tools without maintaining them.',
+    'Effuse Labs is a small software firm in Winnipeg building open-source, accessible software for small businesses, and setting up and looking after the open-source tools they would rather own than rent.',
   path: '/about',
 })
 
-/*
- * Client-facing commitments, not site internals. These used to describe this
- * website's own build pipeline ("every dark section of this site is checked
- * automatically…") — true, but it told a prospective client how the site is
- * tested and nothing about how their business would be treated. The
- * verifiable site-quality claims now live on /accessibility, where an
- * account of the site itself belongs.
- */
-const practices = [
-  {
-    icon: KeyRound,
-    title: 'You own it, outright',
-    copy: "Your data, your software, your server. If you ever leave us, you leave with everything — and we'll help you go.",
-  },
-  {
-    icon: Wrench,
-    title: 'Self-hosted, not self-managed',
-    copy: 'Updates, security patches, monitoring and backups we actually test-restore are our job, not yours. You get the control without the maintenance.',
-  },
-  {
-    icon: MessageSquareText,
-    title: 'Plain language, always',
-    copy: "You'll know what you're running, where it runs, what it costs and why. No jargon, no surprise line items.",
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Accessible by default',
-    copy: 'Everything we build or recommend is checked against recognized accessibility standards (WCAG AA) before it reaches your team or your customers.',
-  },
-]
+const linkClass =
+  'text-effuse-teal underline underline-offset-2 hover:text-effuse-parchment focus-visible:text-effuse-parchment'
 
 export default function AboutPage() {
   return (
@@ -65,12 +49,96 @@ export default function AboutPage() {
           <div className="mx-auto max-w-3xl">
             <AccentBar size="md" variant="effuse" className="mb-6" />
             <H1 className="mb-6 text-effuse-parchment">About Effuse Labs</H1>
-            <Text className="text-body-lg text-effuse-parchment">
-              Effuse Labs is a small software firm in Winnipeg, Manitoba. The
-              name comes from <em>effundere</em> — to pour out — and it
-              describes both what the company makes and how it works:
-              accessible, open, and built to be owned rather than rented.
+            <div className="space-y-6">
+              <Text className="text-body-lg text-effuse-parchment">
+                Effuse Labs is a small software firm in Winnipeg. We build
+                software for small businesses, and we set up and look after
+                open-source tools for businesses that would rather own their
+                software than rent it.
+              </Text>
+              <Text className="text-effuse-parchment/80">
+                The name comes from the Latin <em>effundere</em>, to pour out,
+                and from Effuse, a web-standards forum Jeremy started in 2004.
+                It&apos;s still the idea: build things properly, then share
+                them.
+              </Text>
+            </div>
+          </div>
+        </Reveal>
+      </SectionContainer>
+
+      <SectionContainer id="about-beliefs" background="base" padding="xl">
+        <Reveal>
+          <div className="mx-auto mb-12 max-w-3xl">
+            <Eyebrow className="mb-3 text-effuse-teal">What we believe</Eyebrow>
+            <H2 className="mb-6 text-effuse-parchment">
+              Good software shouldn&apos;t be a privilege
+            </H2>
+            <Text className="text-effuse-parchment">
+              Six things we hold to, whether we&apos;re building our own product
+              or setting up someone else&apos;s.
             </Text>
+          </div>
+          {/*
+            No icons, on purpose: the generic section icons are being
+            replaced by a custom set (issue #84), and these principles read
+            better as type than as a feature grid. The short gold rule is
+            the spark of the mark, one per principle.
+          */}
+          <ul className="mx-auto grid max-w-5xl gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {principles.map(principle => (
+              <li key={principle.title}>
+                <span
+                  className="mb-4 block h-0.5 w-8 rounded-full bg-effuse-gold"
+                  aria-hidden="true"
+                />
+                <H3 className="mb-3 text-effuse-parchment">
+                  {principle.title}
+                </H3>
+                <Text className="text-effuse-parchment/80">
+                  {principle.copy}
+                </Text>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </SectionContainer>
+
+      <SectionContainer id="about-how-we-build" background="deep" padding="xl">
+        <Reveal>
+          <div className="mx-auto max-w-3xl">
+            <Eyebrow className="mb-3 text-effuse-teal">How we build</Eyebrow>
+            <H2 className="mb-8 text-effuse-parchment">
+              You can check our work
+            </H2>
+            <ul className="space-y-6">
+              <li>
+                <Text className="text-effuse-parchment">
+                  <strong className="text-effuse-parchment">
+                    In the open.
+                  </strong>{' '}
+                  <a href={repos.lumina} className={linkClass}>
+                    Lumina
+                  </a>{' '}
+                  is developed in public on GitHub, under the{' '}
+                  <a href={repos.org} className={linkClass}>
+                    Effuse Labs organization
+                  </a>
+                  . You can read the code, the plans, and the history of every
+                  change.
+                </Text>
+              </li>
+              {proofs.map(proof => (
+                <li key={proof.title}>
+                  <Text className="text-effuse-parchment">
+                    <strong className="text-effuse-parchment">
+                      {proof.title}
+                    </strong>{' '}
+                    {proof.copy}
+                  </Text>
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </SectionContainer>
@@ -79,36 +147,38 @@ export default function AboutPage() {
         <Reveal>
           <div className="mx-auto max-w-3xl">
             <Eyebrow className="mb-3 text-effuse-teal">What we do</Eyebrow>
-            <H2 className="mb-6 text-effuse-parchment">
-              Software you own, and a web presence that works
+            <H2 className="mb-8 text-effuse-parchment">
+              Three kinds of work, one standard
             </H2>
-            <div className="space-y-6">
-              <Text className="text-effuse-parchment">
-                <strong className="text-effuse-parchment">Lumina</strong> is our
-                own product: open-source, self-hostable booking, client and
-                staff software for salons and barbershops, pre-release and being
-                rebuilt in the open. Free to run yourself, with managed hosting
-                and support from us planned for salons that would rather not.
-              </Text>
-              <Text className="text-effuse-parchment">
-                <strong className="text-effuse-parchment">
-                  Open-source and self-hosting support
-                </strong>{' '}
-                is the other half. Not every business needs custom software —
-                sometimes the right fix is taking back control of the tools you
-                already pay a subscription for. We set up open-source
-                alternatives, host them on a server sourced to fit your needs,
-                and manage them on an ongoing retainer — so you own what you run
-                without having to run it yourself.
-              </Text>
-              <Text className="text-effuse-parchment">
-                <strong className="text-effuse-parchment">Brand and web</strong>{' '}
-                is where it started: Jeremy has been building websites since
-                2000. We develop brands, design and build websites, and review
-                existing sites for accessibility, structure and speed, all to
-                the same standard this site is held to.
-              </Text>
-            </div>
+            <ul className="space-y-6">
+              <li>
+                <Text className="text-effuse-parchment">
+                  <Link href="/products/lumina" className={linkClass}>
+                    <strong>Lumina</strong>
+                  </Link>
+                  : open-source booking, client and staff software for salons
+                  and barbershops, being built in the open. Free to run
+                  yourself.
+                </Text>
+              </li>
+              <li>
+                <Text className="text-effuse-parchment">
+                  <Link href={selfHostingService.href} className={linkClass}>
+                    <strong>{selfHostingService.name}</strong>
+                  </Link>
+                  : we replace the subscriptions you rent with open-source tools
+                  you own, then keep them running.
+                </Text>
+              </li>
+              <li>
+                <Text className="text-effuse-parchment">
+                  <Link href={brandAndWebService.href} className={linkClass}>
+                    <strong>{brandAndWebService.name}</strong>
+                  </Link>
+                  : brands and websites built to work for everyone who visits.
+                </Text>
+              </li>
+            </ul>
           </div>
         </Reveal>
       </SectionContainer>
@@ -116,60 +186,29 @@ export default function AboutPage() {
       <SectionContainer id="about-founder" background="deep" padding="xl">
         <Reveal>
           <div className="mx-auto max-w-3xl">
-            <Eyebrow className="mb-3 text-effuse-teal">Why it exists</Eyebrow>
-            <H2 className="mb-6 text-effuse-parchment">
-              Software should work for the people using it
-            </H2>
-            <div className="space-y-6">
-              <Text className="text-effuse-parchment">
-                Jeremy Shields, the founder, is a developer and a
-                federally-recognized person with a disability. He spent years
-                working around software that wasn&apos;t built with him in mind
-                before he decided to stop working around it and start building
-                the alternative.
-              </Text>
-              <Text className="text-effuse-parchment">
-                Both halves of Effuse Labs come from that. Software should serve
-                the people using it — including the ones most vendors forget.
-                And a business should never be one price increase or one
-                cancelled subscription away from losing its own records.
-              </Text>
-            </div>
-          </div>
-        </Reveal>
-      </SectionContainer>
-
-      <SectionContainer id="about-how-we-build" background="base" padding="xl">
-        <Reveal>
-          <div className="mx-auto mb-12 max-w-3xl">
             <Eyebrow className="mb-3 text-effuse-teal">
-              How we work with you
+              Who&apos;s behind it
             </Eyebrow>
             <H2 className="mb-6 text-effuse-parchment">
-              What you can expect from us
+              Founded by someone who&apos;s lived the problem
             </H2>
-            <Text className="text-effuse-parchment">
-              Owning your software used to mean maintaining it too. It
-              doesn&apos;t have to. These are the commitments behind every
-              engagement, whether we built the software or set it up.
+            <Text className="mb-6 text-effuse-parchment">
+              Effuse Labs is Jeremy Shields. He has built for the web since
+              2000, contributed to open source since b2 was becoming WordPress,
+              and works today as a Web Coordinator in the public sector, where
+              accessibility isn&apos;t optional. He is also a federally
+              recognized person with a disability, and spent years working
+              around software that wasn&apos;t built with him in mind. Effuse
+              Labs is what he built instead.
             </Text>
-          </div>
-          <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-2">
-            {practices.map(practice => (
-              <div key={practice.title}>
-                <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-effuse-teal/10 text-effuse-teal ring-1 ring-effuse-teal/25">
-                  <practice.icon
-                    className="h-6 w-6"
-                    aria-hidden="true"
-                    strokeWidth={1.75}
-                  />
-                </span>
-                <H3 className="mb-3 text-effuse-parchment">{practice.title}</H3>
-                <Text className="text-effuse-parchment/80">
-                  {practice.copy}
-                </Text>
-              </div>
-            ))}
+            <Text className="text-effuse-parchment">
+              <Link
+                href={`${brandAndWebService.href}#experience`}
+                className={linkClass}
+              >
+                Jeremy&apos;s full timeline
+              </Link>
+            </Text>
           </div>
         </Reveal>
       </SectionContainer>
@@ -186,9 +225,9 @@ export default function AboutPage() {
               Want to talk about your business?
             </H2>
             <Text className="mb-8 text-effuse-parchment/80">
-              Whether that&apos;s software we build for you, or open-source
-              tools we set up, host and keep running, the first conversation is
-              free.
+              Tell us what&apos;s slowing you down. The first conversation is
+              free, and if what you need is something we don&apos;t do,
+              we&apos;ll say so and point you to someone who does.
             </Text>
             <Button variant="primary" size="lg" href="/#contact">
               Get in touch
