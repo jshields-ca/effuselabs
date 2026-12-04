@@ -28,7 +28,7 @@ standard we hold this site to than claim one.
 | **Concrete**               | Technical for show | Nextcloud, Paperless-ngx, "test restores", "a server in Canada". Real nouns, not categories.       |
 | **Candid**                 | Self-deprecating   | "Self-hosting has always had a catch: someone has to look after it. That's us."                    |
 | **On the owner's side**    | Salesy             | "No lock-in, including to us." "Everything is yours, including the option to never call us again." |
-| **Quietly sure of itself** | Hyped              | Proof over adjectives: "Every page of effuse.io is checked automatically against WCAG 2.2 AA."     |
+| **Quietly sure of itself** | Hyped              | Proof over adjectives: "We test that the backups actually restore."                                |
 
 ## 3. How we write it
 
@@ -121,9 +121,21 @@ longer true.
   source says "since 2000" is fine; "decades of enterprise experience" is not).
 - **No invented clients, testimonials, results or numbers.** Scenarios are
   illustrations and are labelled as such until real clients agree to be named.
-- **Prefer proof we can point at.** "This site uses it." "Checked against WCAG
-  2.2 AA each time it changes." If we can't point at it, soften it to what we
+- **Prefer proof we can point at.** "This site uses it." A named tool, a
+  public repo, a stated standard. If we can't point at it, soften it to what we
   can, or cut it.
+- **Proof is about the client's work, not our pipeline.** How effuse.io is
+  tested belongs on `/accessibility`, not in a sales argument. Talk about what
+  we build into a client's products and tools; our own sites are the example,
+  not the pitch.
+- **Don't overstate our own testing.** We recommend mature, well-supported
+  open source, and we build and test each setup on the client's own server (or
+  one rented for them). We don't claim to have run every tool ourselves first.
+  Jeremy's homelab is personal (his own and his family's software): mention it
+  at most, never as a testing ground for client tools.
+- **Links**: to the Lumina repo where it helps, or to the
+  [effuselabs](https://github.com/effuselabs) GitHub organization. Never to
+  this site's repository.
 - **Future tense is a promise.** "We test that the backups restore" is a
   commitment Jeremy will be held to. Write only what the service actually
   includes.
@@ -138,13 +150,16 @@ without preaching.
 - **Open source**: practical, not ideological. Lead with what the owner gets
   (no per-seat fees, their data, the right to leave), then the principle.
 - **Accessibility**: personal and specific. It is why the firm exists, so it can
-  be said plainly and once, then shown everywhere.
+  be said plainly and once, then shown everywhere. Frame it as something we
+  build into every product and every tool we choose or set up for a client,
+  with our own sites and products reflecting it.
 - **AI-assisted development**: open and unembarrassed. We use AI tools to
   build faster and test more; a person reads, tests and answers for every line
   that ships. Never sell it as magic and never hide it.
 - **Learning on the bleeding edge**: framed as curiosity with discipline: we
-  try new tools early, on our own infrastructure first, and bring clients only
-  what has proven itself. "He has watched every wave of web technology arrive
+  try new tools early and keep learning, but recommend only software that is
+  mature and well supported, and test every setup before a client relies on
+  it. "He has watched every wave of web technology arrive
   and knows which ones lasted."
 
 ## 7. Before and after
