@@ -70,7 +70,8 @@ npm run test:e2e       # Playwright
 - `components/ui/` — primitives (Button, Card, Typography, Grid, Container).
   `components/layout/` — shell. `components/sections/` — page sections.
   `components/product/` — the product page template.
-- `content/` — all site copy and configuration, typed. Nav, footer, contact
+- `content/` — all site copy and configuration, typed. Copy follows
+  `docs/VOICE.md`: read it before writing or changing any site text. Nav, footer, contact
   details and social links live in `content/site.ts`.
 - `lib/design/tokens.ts` — every colour, gradient, radius, shadow and font.
 - `scripts/check-design-tokens.mjs` — enforces the token rules.

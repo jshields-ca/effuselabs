@@ -99,6 +99,8 @@ The brand's feel is premium, trustworthy, and sophisticated. The dominant colors
 
 - **Our Voice is:** Empowering, not prescriptive. Clear, not jargon-filled. Warm, not clinical. Inspiring, not over-hyped.
 
+> **Superseded by [`VOICE.md`](./VOICE.md)** (December 2026), which documents the voice the site actually settled on, with words to use and avoid and the rule that claims never outrun their sources. The primary tagline in §1.2 is retired.
+
 ---
 
 ## 6. Imagery Style
