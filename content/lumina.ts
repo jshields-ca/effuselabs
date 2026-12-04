@@ -5,8 +5,13 @@
  * Every line here is taken from effuselabs/lumina `docs/PLAN.md` and its
  * README, which that project keeps "current rather than aspirational". Nothing
  * is promised here that the plan doesn't already commit to, and nothing is
- * described as working that the plan says doesn't. When the plan moves, this
- * file moves with it: update `asOf` and the phase states together.
+ * described as working that the plan says doesn't.
+ *
+ * EVERGREEN BY DESIGN (Jeremy, 2026-12-04): the page speaks about what Lumina
+ * is for and where it's headed, not a running feature status, so it doesn't
+ * need an edit for every release. The only thing that moves is which phase is
+ * `now`, when Lumina's plan moves to its next phase. Detail lives in the
+ * repository's docs/PLAN.md, which the page links to.
  *
  * WHY IT IS WRITTEN THIS WAY
  * The page this replaced promised "AI-powered scheduling", inventory with
@@ -16,12 +21,6 @@
  * is honesty about software can't describe its own product less honestly than
  * the product's repository does.
  */
-
-export const luminaAsOf = {
-  /** ISO date of the plan this content was checked against. */
-  iso: '2026-12-03',
-  label: 'December 2026',
-} as const
 
 export type PhaseState = 'done' | 'now' | 'next'
 
@@ -78,30 +77,15 @@ export const luminaPhases: LuminaPhase[] = [
   },
 ]
 
-/** What a salon could do with Lumina today, on its staging site. */
-export const luminaWorksToday: string[] = [
-  'Clients book from the salon’s public page, in the salon’s own time zone.',
-  'A chair can’t be double-booked.',
-  'Each booking lands on the owner’s calendar and in dashboard figures drawn from real records.',
-  'Every salon’s data is kept separate from every other’s.',
-]
-
-/** What the plan says is not there yet. Said plainly, not hidden. */
-export const luminaNotYet: string[] = [
-  'Booking emails aren’t being delivered yet.',
-  'No password reset, staff booking, check-in or settings screen yet.',
-  'Not ready for a salon’s real clients.',
-]
-
 export interface LuminaFeature {
   title: string
   description: string
 }
 
 /*
- * The front desk, from the approved Phase 6 direction (P1, P4, P5, P6, P8).
- * These are being built now, which is why the page heads them "what we're
- * building" rather than listing them as features.
+ * What Lumina is built to do: the front desk from the approved Phase 6
+ * direction (P1, P4, P5, P6, P8). Written as the product's goals, not a
+ * status list, so it stays true while each piece is finished.
  */
 export const luminaFrontDesk: LuminaFeature[] = [
   {

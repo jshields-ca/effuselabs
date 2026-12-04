@@ -3,13 +3,7 @@ import { FirstLight } from '@/components/product/FirstLight'
 import { LuminaHorizon } from '@/components/product/LuminaHorizon'
 import { FeatureBreakdownSection, FinalCTASection } from '@/components/sections'
 import { AccentBar, Button, H1, H2, Reveal, Text } from '@/components/ui'
-import {
-  luminaAsOf,
-  luminaFrontDesk,
-  luminaNotYet,
-  luminaPhases,
-  luminaWorksToday,
-} from '@/content/lumina'
+import { luminaFrontDesk, luminaPhases } from '@/content/lumina'
 import { repos } from '@/content/site'
 import { shareCards } from '@/content/social'
 import { emission } from '@/lib/design/tokens'
@@ -17,10 +11,8 @@ import { pageMetadata } from '@/lib/metadata'
 import {
   CalendarClock,
   CalendarDays,
-  Check,
   EyeOff,
   LayoutDashboard,
-  Minus,
   Palette,
   PhoneCall,
 } from 'lucide-react'
@@ -34,6 +26,25 @@ export const metadata: Metadata = pageMetadata({
     'Lumina is open-source booking, client and staff software for salons and barbershops, free to self-host. Pre-release, and being rebuilt in the open at Effuse Labs.',
   path: '/products/lumina',
 })
+
+/*
+ * What open source means for a salon, in its terms. Each line follows from
+ * the AGPL as Lumina's README states it, not from a promise about pricing.
+ */
+const OPEN_SOURCE_BENEFITS = [
+  {
+    title: 'Your records stay yours',
+    copy: 'Bookings and client details live in a database you control. No price change or cancelled plan can take them away.',
+  },
+  {
+    title: 'It can’t be taken away',
+    copy: 'Run it, change it and host it yourself, for free and for good. If a vendor disappears, the software doesn’t go with it.',
+  },
+  {
+    title: 'It stays open',
+    copy: 'Anyone who offers a modified Lumina to others over the internet has to share their changes too. That keeps it open no matter who runs it, including us.',
+  },
+]
 
 /* One icon per front-desk feature, in content/lumina.ts order. */
 const FRONT_DESK_ICONS: LucideIcon[] = [
@@ -85,15 +96,14 @@ export default function LuminaProductPage() {
               {shareCards.lumina.title}
             </H1>
             <Text className="mb-10 max-w-2xl text-body-lg text-effuse-parchment">
-              Lumina is open-source software a salon can run for itself. It is
-              free to self-host, and we plan to offer managed hosting and
-              support for salons that would rather not run it themselves.
-              It&apos;s pre-release and being rebuilt in the open, and this page
-              says exactly where it stands.
+              Lumina is open-source software a salon can own instead of rent.
+              It&apos;s free to run yourself, and we plan to offer managed
+              hosting and support for salons that would rather not. It&apos;s in
+              active development, and built in the open.
             </Text>
             <div className="flex flex-col gap-4 sm:flex-row">
               <Button variant="primary" size="lg" href="/#contact">
-                Talk to us about Lumina
+                Ask about early access
               </Button>
               <Button variant="secondary" size="lg" href={repos.lumina}>
                 Follow it on GitHub
@@ -111,52 +121,47 @@ export default function LuminaProductPage() {
         />
       </section>
 
-      <SectionContainer id="today" background="base" padding="xl">
+      {/*
+        Why it exists, said once and plainly. This replaced a "what works
+        today / what isn't there yet" ledger: accurate, but it went stale
+        with every release, and the repository already keeps that detail
+        current (Jeremy, 2026-12-04).
+      */}
+      <SectionContainer id="why" background="base" padding="xl">
         <Reveal>
-          <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2">
+          <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[1fr_1.2fr]">
             <div>
-              <H2 className="mb-6 text-effuse-parchment">What works today</H2>
-              <ul className="space-y-4">
-                {luminaWorksToday.map(item => (
-                  <li key={item} className="flex items-start gap-3">
-                    <Check
-                      className="mt-1 h-5 w-5 flex-shrink-0 text-lumina-gold"
-                      aria-hidden="true"
-                      strokeWidth={2.5}
-                    />
-                    <Text className="text-effuse-parchment">{item}</Text>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="md:border-l md:border-surface-border md:pl-12">
-              <H2 className="mb-6 text-effuse-parchment">
-                What isn&apos;t there yet
+              <AccentBar size="md" variant="lumina" className="mb-6" />
+              <H2 className="text-effuse-parchment">
+                Why we&apos;re building it
               </H2>
-              <ul className="space-y-4">
-                {luminaNotYet.map(item => (
-                  <li key={item} className="flex items-start gap-3">
-                    <Minus
-                      className="mt-1 h-5 w-5 flex-shrink-0 text-effuse-parchment/70"
-                      aria-hidden="true"
-                      strokeWidth={2.5}
-                    />
-                    <Text className="text-effuse-parchment">{item}</Text>
-                  </li>
-                ))}
-              </ul>
+            </div>
+            <div className="space-y-6">
+              <Text className="text-effuse-parchment">
+                Salons and barbershops are the kind of business the software
+                industry rents to. A monthly fee that only goes up, a client
+                list that lives in someone else&apos;s system, and features
+                designed for the biggest chains rather than a shop with four
+                chairs.
+              </Text>
+              <Text className="text-effuse-parchment">
+                Lumina is the other way round. One place for the front desk,
+                built around how a salon actually runs its day, that the salon
+                can own outright: the software, the data and the decision about
+                where it runs. It&apos;s accessible by design, so it works for
+                every stylist and every client, including the ones most software
+                forgets.
+              </Text>
             </div>
           </div>
         </Reveal>
       </SectionContainer>
 
-      <LuminaHorizon phases={luminaPhases} asOf={luminaAsOf.label} />
-
       <FeatureBreakdownSection
         id="front-desk"
         background="raised"
-        heading="What we're building now: the front desk"
-        subheading="The rebuild centres on the counter, where a salon's day actually happens. Client records, payments, deeper analytics and self-service rebooking are parked on purpose, and come back one at a time once the front desk is solid."
+        heading="What Lumina is built to do"
+        subheading="The front desk first, because that's where a salon's day actually happens."
         items={luminaFrontDesk.map((feature, index) => ({
           ...feature,
           icon: FRONT_DESK_ICONS[index] ?? CalendarDays,
@@ -164,53 +169,53 @@ export default function LuminaProductPage() {
         variant="grid"
       />
 
-      <SectionContainer id="open-source" background="base" padding="xl">
+      <LuminaHorizon
+        phases={luminaPhases}
+        planHref={`${repos.lumina}/blob/main/docs/PLAN.md`}
+      />
+
+      <SectionContainer id="open-source" background="raised" padding="xl">
         <Reveal>
-          <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[1fr_1.2fr]">
-            <div>
-              <AccentBar size="md" variant="lumina" className="mb-6" />
-              <H2 className="text-effuse-parchment">
-                Free to run yourself. Ours to run for you, if you&apos;d rather.
-              </H2>
-            </div>
-            <div className="space-y-6">
-              <Text className="text-effuse-parchment">
-                Lumina is licensed under the GNU AGPL. In practice: run it,
-                change it and host it yourself, for free and for good. Your
-                bookings and client records live in a database you control, and
-                no price change can take them away.
-              </Text>
-              <Text className="text-effuse-parchment">
-                The one condition is the point of the licence. Anyone who offers
-                a modified Lumina to other people over the internet has to share
-                their changes too. That keeps it open no matter who runs it,
-                including us.
-              </Text>
-              <Text className="text-effuse-parchment">
-                Most salons won&apos;t want to look after a server, and
-                shouldn&apos;t have to. Managed hosting and support is how
-                Effuse Labs plans to sustain Lumina, the same way we{' '}
-                <Link
-                  href="/services/self-hosting"
-                  className="text-effuse-teal underline underline-offset-2"
-                >
-                  host and manage other open-source software
-                </Link>{' '}
-                for small businesses.
-              </Text>
-            </div>
+          <div className="mx-auto mb-12 max-w-3xl">
+            <AccentBar size="md" variant="lumina" className="mb-6" />
+            <H2 className="mb-6 text-effuse-parchment">
+              Free to run yourself. Ours to run for you, if you&apos;d rather.
+            </H2>
+            <Text className="text-effuse-parchment">
+              Lumina is open source under the GNU AGPL. That isn&apos;t a
+              technicality. It changes what a salon can count on:
+            </Text>
           </div>
+          <ul className="mx-auto grid max-w-5xl gap-10 md:grid-cols-3">
+            {OPEN_SOURCE_BENEFITS.map(benefit => (
+              <li key={benefit.title}>
+                <h3 className="mb-3 font-display text-h4 font-semibold text-lumina-gold">
+                  {benefit.title}
+                </h3>
+                <Text className="text-effuse-parchment">{benefit.copy}</Text>
+              </li>
+            ))}
+          </ul>
+          <Text className="mx-auto mt-12 max-w-3xl text-effuse-parchment">
+            Most salons won&apos;t want to look after a server, and
+            shouldn&apos;t have to. Managed hosting and support is how Effuse
+            Labs plans to sustain Lumina, the same way we{' '}
+            <Link
+              href="/services/self-hosting"
+              className="text-effuse-teal underline underline-offset-2"
+            >
+              host and manage other open-source software
+            </Link>{' '}
+            for small businesses.
+          </Text>
         </Reveal>
       </SectionContainer>
 
       <FinalCTASection
-        heading="Run a salon or barbershop?"
-        description="Tell us how your front desk works today and what gets in the way. It shapes what gets built next, and we'll let you know when Lumina is ready for real clients."
-        primaryCta={{ label: 'Get in touch', href: '/#contact' }}
-        secondaryCta={{
-          label: 'Read the plan',
-          href: `${repos.lumina}/blob/main/docs/PLAN.md`,
-        }}
+        heading="Interested in early access?"
+        description="Lumina is in active development. Tell us about your salon or barbershop and how your front desk works today, and we'll let you know when early access opens. Questions are welcome too."
+        primaryCta={{ label: 'Ask about early access', href: '/#contact' }}
+        secondaryCta={{ label: 'Follow it on GitHub', href: repos.lumina }}
       />
     </>
   )

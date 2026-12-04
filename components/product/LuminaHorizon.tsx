@@ -13,9 +13,10 @@ import { FirstLight } from './FirstLight'
  * phases still to come are open rings. The sun's position *is* the status;
  * there is no separate "we are here" label to fall out of date.
  *
- * It replaces a feature grid that described a finished product. Lumina is
- * pre-release and its own repository says so first; this is the honest
- * version of a product page for software in that state.
+ * Deliberately high level: six steps, no dates and no feature checklist, so
+ * the page only changes when the sun moves to the next step (Jeremy,
+ * 2026-12-04). The detailed status lives in Lumina's own docs/PLAN.md, which
+ * the section links to rather than restating.
  *
  * Accessibility: an ordered list, so the sequence is announced, with each
  * stop's state as text rather than conveyed by shape alone. Below `md` the
@@ -53,25 +54,32 @@ function Stop({ state }: { state: PhaseState }) {
 
 export interface LuminaHorizonProps {
   phases: LuminaPhase[]
-  asOf: string
+  /** Where the detailed, current plan lives. */
+  planHref: string
 }
 
-export function LuminaHorizon({ phases, asOf }: LuminaHorizonProps) {
+export function LuminaHorizon({ phases, planHref }: LuminaHorizonProps) {
   return (
     <SectionContainer id="where-it-stands" background="base" padding="xl">
       <Reveal>
         <div className="mx-auto mb-14 max-w-3xl">
           <p className="mb-3 text-eyebrow font-medium uppercase text-lumina-gold">
-            Where it stands · {asOf}
+            Where it stands
           </p>
           <H2 className="mb-4 text-effuse-parchment">
             Being rebuilt in the open, one proven step at a time
           </H2>
           <Text className="text-effuse-parchment/80">
-            Lumina is pre-release. Its first version was written fast and never
-            properly tested, so it was rebuilt from the ground up on a simple
-            rule: nothing counts as done until it runs. The plan is public and
-            kept current, and this is where it is today.
+            Lumina is in active development, and it&apos;s built on a simple
+            rule: nothing counts as done until it runs. These are the big steps.
+            For the detail, the{' '}
+            <a
+              href={planHref}
+              className="text-effuse-teal underline underline-offset-2"
+            >
+              public plan on GitHub
+            </a>{' '}
+            is kept current.
           </Text>
         </div>
 
