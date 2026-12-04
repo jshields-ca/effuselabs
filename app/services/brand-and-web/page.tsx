@@ -3,9 +3,10 @@ import {
   FeatureBreakdownSection,
   FinalCTASection,
   PullQuoteSection,
+  ScenarioSection,
   TimelineSection,
 } from '@/components/sections'
-import { brandAndWebService } from '@/content/services'
+import { brandAndWebScenarios, brandAndWebService } from '@/content/services'
 import { experience } from '@/content/experience'
 import { brand } from '@/lib/design/tokens'
 import { pageMetadata } from '@/lib/metadata'
@@ -90,6 +91,13 @@ export default function BrandAndWebPage() {
               'Moving a site off an old system without losing pages, links or search standing, and reorganising content so people can find it. A large part of the work behind the timeline below.',
           },
         ]}
+      />
+
+      <ScenarioSection
+        background="base"
+        heading="For local businesses and the people they serve"
+        intro="Most of this work is for small and local organizations: shops, clinics, trades, studios and non-profits, where the website is often the first thing a new customer sees and nobody on staff has time to look after it. For example:"
+        scenarios={brandAndWebScenarios}
       />
 
       <TimelineSection

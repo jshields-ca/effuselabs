@@ -57,9 +57,10 @@ export default function ServicesPage() {
               {shareCards.services.title}
             </H1>
             <Text className="max-w-2xl text-body-lg text-effuse-parchment">
-              Two kinds of work, one rule: when we&apos;re done, it&apos;s
-              yours. Your software, your data, your brand and your website, with
-              no lock-in, including to us.
+              For small and local businesses that would rather own their tools
+              than rent them. Two kinds of work, one rule: when we&apos;re done,
+              it&apos;s yours. Your software, your data, your brand and your
+              website, with no lock-in, including to us.
             </Text>
           </div>
         </div>

@@ -5,11 +5,12 @@ import {
   FinalCTASection,
   PainSolutionSection,
   PullQuoteSection,
+  ScenarioSection,
   SwapListSection,
   ToolShowcaseSection,
 } from '@/components/sections'
 import type { ShowcaseTool, Swap } from '@/components/sections'
-import { selfHostingService } from '@/content/services'
+import { selfHostingScenarios, selfHostingService } from '@/content/services'
 import { pageMetadata } from '@/lib/metadata'
 import {
   Activity,
@@ -287,6 +288,12 @@ export default function ServicesPage() {
           'Canadian hosting available',
           'Works alongside Lumina, or entirely on its own',
         ]}
+      />
+
+      <ScenarioSection
+        heading="Made for businesses without an IT department"
+        intro="Effuse Labs is a Winnipeg firm, and this is built for the businesses around us: a handful of people, no one whose job is the computers, and a stack of subscriptions that grew one sign-up at a time. A few examples of what that can look like:"
+        scenarios={selfHostingScenarios}
       />
 
       <SwapListSection
