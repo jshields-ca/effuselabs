@@ -34,7 +34,7 @@ import Link from 'next/link'
 export const metadata: Metadata = pageMetadata({
   title: 'About — Effuse Labs',
   description:
-    'Effuse Labs is a small software firm in Winnipeg building open-source, accessible software for small businesses, and setting up and looking after the open-source tools they would rather own than rent.',
+    'A small software firm in Winnipeg building open-source, accessible software for small businesses, and looking after the open-source tools they would rather own than rent.',
   path: '/about',
 })
 

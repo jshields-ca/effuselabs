@@ -62,9 +62,15 @@ export const brand = {
    * in app/layout.tsx, beside an unused `tagline` here still promising
    * "Intelligent Software for Small Business Growth" — positioning the site
    * had already moved away from, waiting for the next component to pick up.
+   *
+   * It is also the homepage's og:description and twitter:description, so it
+   * leads with what the homepage leads with (managed self-hosting, since #81)
+   * and stays under 200 characters: X and LinkedIn cut a preview's
+   * description around there, and the previous 320-character version lost
+   * its last two clauses mid-list. e2e/smoke.spec.ts enforces the limit.
    */
   description:
-    'Effuse Labs builds accessible software for small businesses: Lumina, open-source booking software for salons and barbershops now in development; self-hosted, open-source tools we set up, host and manage for businesses that would rather own their software than rent it; and brand and website work built to accessibility standards.',
+    'Effuse Labs sets up, hosts and looks after open-source software for small businesses: you own it, we keep it running. We also build accessible websites, and are building Lumina for salons.',
 } as const
 
 export const contact = {
@@ -130,6 +136,12 @@ export const socialLinks: SocialLink[] = [
   { label: 'Bluesky', href: 'https://bsky.app/profile/effuse.io' },
   { label: 'GitHub', href: 'https://github.com/effuselabs' },
 ]
+
+/**
+ * The X handle sent as `twitter:site`, which is how a card on X credits and
+ * links the account behind it. Same confirmed account as `socialLinks`.
+ */
+export const xHandle = '@effuselabs'
 
 /**
  * Per-product repo links — confirmed real, same source as socialLinks above.

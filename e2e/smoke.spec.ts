@@ -79,6 +79,40 @@ for (const route of ROUTES) {
     })
 
     /*
+     * The title and description are the text under a shared link's card, and
+     * they drifted twice: the homepage description grew to 320 characters
+     * (X and LinkedIn cut it mid-list at about 200), and the retired tagline
+     * "Intelligent Software for Small Business Growth" outlived the copy
+     * that replaced it. The banned words are the metadata-relevant part of
+     * docs/VOICE.md §4's avoid list.
+     */
+    test('preview text is short and in the current voice', async ({ page }) => {
+      await page.goto(route.path)
+      const meta = (property: string) =>
+        page
+          .locator(`meta[property="${property}"], meta[name="${property}"]`)
+          .getAttribute('content')
+
+      const description = (await meta('og:description')) ?? ''
+      expect(description.length, description).toBeLessThanOrEqual(200)
+      expect(await meta('twitter:site')).toBe('@effuselabs')
+
+      const text = `${await page.title()} ${description}`
+      for (const word of [
+        'intelligent',
+        'seamless',
+        'effortless',
+        'solution',
+        'leverage',
+        'empower',
+        'cutting-edge',
+        'world-class',
+      ]) {
+        expect(text.toLowerCase(), `uses "${word}"`).not.toContain(word)
+      }
+    })
+
+    /*
      * A shared link to effuse.io showed no preview image: the only og:image
      * was a square transparent logo, and pages below the root inherited the
      * homepage's og:title and og:url. This pins what a link preview needs —
