@@ -33,7 +33,7 @@
  * accents.
  *
  *   Effuse Labs   slate → teal, with gold as the spark of insight
- *   Lumina        gold → coral
+ *   Lumina        gold on ink (First Light: a gold sun over a horizon)
  *
  * This matters because the corporate `AccentBar` currently defaults to Lumina's
  * gradient — the parent brand renders in its product's colours, which stops
@@ -107,6 +107,8 @@ export const emission = {
   tealSoft: 'rgb(34 197 195 / 0.12)',
   gold: 'rgb(255 210 90 / 0.22)',
   goldSoft: 'rgb(255 210 90 / 0.10)',
+  /** Lumina's sun as light, for its own hero only (product.lumina.gold). */
+  luminaSun: 'rgb(249 203 82 / 0.13)',
   /** The faint wash that keeps a dark section from reading as flat black. */
   ambient: 'rgb(34 197 195 / 0.05)',
 } as const
@@ -127,13 +129,23 @@ export const grain = {
 /**
  * Product palettes. Each product owns its accent; all of them sit inside the
  * Effuse Labs slate/teal frame.
+ *
+ * Lumina was gold → coral. Its own rebuild retired coral and the gradient
+ * (effuselabs/lumina docs/PLAN.md, direction P2, decided by Jeremy on
+ * 2026-10-24): the product is now gold on ink, and its mark is First Light, a
+ * gold half-sun rising over a horizon (#144, 2026-10-27). These are Lumina's
+ * own values from its `lib/design/tokens.ts`, copied rather than invented, so
+ * the corporate site shows the product as it actually looks. The deep teal
+ * container colour went with the old palette and nothing here used it.
  */
 export const product = {
   lumina: {
-    gold: '#FFD25A',
-    coral: '#FF7A5A',
-    /** Deep teal for Lumina containers and sidebars. */
-    deepTeal: '#0B2B33',
+    /** The sun's top and the only accent. oklch(0.86 0.145 88). */
+    gold: '#F9CB52',
+    /** The sun's base, where the gold deepens. oklch(0.80 0.15 82). */
+    goldDeep: '#EDB333',
+    /** Lumina's dark canvas and text-on-gold. oklch(0.21 0.015 220). */
+    ink: '#111A1D',
   },
 } as const
 
@@ -173,8 +185,8 @@ export const status = {
 export const gradients = {
   /** The corporate gradient: the shell. */
   effuse: `linear-gradient(90deg, ${brand.slate} 0%, ${brand.teal} 100%)`,
-  /** Lumina's radiant gradient. */
-  lumina: `linear-gradient(90deg, ${product.lumina.gold} 0%, ${product.lumina.coral} 100%)`,
+  /** Lumina's sun: gold deepening, never another hue. */
+  lumina: `linear-gradient(90deg, ${product.lumina.gold} 0%, ${product.lumina.goldDeep} 100%)`,
 } as const
 
 /**
@@ -385,6 +397,22 @@ export const contrastPairs: ReadonlyArray<{
   { name: 'gold on slate', foreground: brand.gold, background: brand.slate },
   { name: 'slate on gold', foreground: brand.slate, background: brand.gold },
   { name: 'slate on teal', foreground: brand.slate, background: brand.teal },
+  // Lumina, in its own context only.
+  {
+    name: 'Lumina gold on deep canvas',
+    foreground: product.lumina.gold,
+    background: surface.deep,
+  },
+  {
+    name: 'Lumina gold on raised card',
+    foreground: product.lumina.gold,
+    background: surface.raised,
+  },
+  {
+    name: 'Lumina ink on Lumina gold',
+    foreground: product.lumina.ink,
+    background: product.lumina.goldDeep,
+  },
   {
     name: 'off-black on light neutral',
     foreground: neutral.offBlack,

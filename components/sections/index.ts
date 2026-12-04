@@ -13,3 +13,9 @@ export type {
   ShowcaseTool,
   ToolShowcaseSectionProps,
 } from './ToolShowcaseSection'
+export { default as PullQuoteSection } from './PullQuoteSection'
+export type { PullQuoteSectionProps } from './PullQuoteSection'
+export { default as SwapListSection } from './SwapListSection'
+export type { Swap, SwapListSectionProps } from './SwapListSection'
+export { default as TimelineSection } from './TimelineSection'
+export type { TimelineSectionProps } from './TimelineSection'

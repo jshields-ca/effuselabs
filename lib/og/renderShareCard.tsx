@@ -1,5 +1,6 @@
+import { firstLightSvg } from '@/components/product/FirstLight'
 import type { ShareCard } from '@/content/social'
-import { brand, gradients, surface, warm } from '@/lib/design/tokens'
+import { brand, gradients, product, surface, warm } from '@/lib/design/tokens'
 import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -41,7 +42,10 @@ const alpha = (hex: string, opacity: number) =>
 
 const VARIANTS = {
   effuse: {
-    logo: () => readFile(join(process.cwd(), 'public/logo-450x450.png')),
+    logo: async () =>
+      `data:image/png;base64,${(
+        await readFile(join(process.cwd(), 'public/logo-450x450.png'))
+      ).toString('base64')}`,
     logoWidth: 340,
     logoHeight: 340,
     bar: gradients.effuse,
@@ -50,13 +54,21 @@ const VARIANTS = {
     glowRight: brand.gold,
   },
   lumina: {
-    logo: () => readFile(join(process.cwd(), 'public/brand/lumina-mark.png')),
-    logoWidth: 380,
-    logoHeight: 265,
+    /*
+     * First Light, drawn from the same geometry as the page's mark rather
+     * than the retired gold-to-coral PNG. The 2:1 viewBox crops to the sun
+     * and its horizon.
+     */
+    logo: async () =>
+      `data:image/svg+xml;base64,${Buffer.from(
+        firstLightSvg(warm.parchment)
+      ).toString('base64')}`,
+    logoWidth: 400,
+    logoHeight: 200,
     bar: gradients.lumina,
-    eyebrow: brand.gold,
-    glowLeft: brand.gold,
-    glowRight: brand.gold,
+    eyebrow: product.lumina.gold,
+    glowLeft: product.lumina.gold,
+    glowRight: product.lumina.gold,
   },
 } as const
 
@@ -76,11 +88,10 @@ const fonts = () =>
 
 export async function renderShareCard(card: ShareCard) {
   const v = VARIANTS[card.variant]
-  const [[display, body, bodySemi], logo] = await Promise.all([
+  const [[display, body, bodySemi], logoSrc] = await Promise.all([
     fonts(),
     v.logo(),
   ])
-  const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
 
   return new ImageResponse(
     (

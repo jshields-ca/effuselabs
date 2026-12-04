@@ -132,7 +132,8 @@ Each of these is here because it already went wrong in this repo.
    merge it.
 
 8. **Brand hierarchy.** Effuse Labs owns slate → teal, with gold as the spark
-   of insight. Lumina owns gold → coral. A product's palette never becomes the
+   of insight. Lumina owns gold on ink (its First Light mark; coral was retired
+   in Lumina's own rebuild). A product's palette never becomes the
    firm's.
 
    `AccentBar` used to default to `variant='lumina'`, so the parent brand

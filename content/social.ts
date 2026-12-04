@@ -9,7 +9,7 @@
  * the home and Services cards drifted exactly that way once already.
  *
  * `variant` follows the brand hierarchy in CLAUDE.md: Effuse Labs' own pages
- * use the firm's slate → teal; only Lumina's page uses Lumina's gold → coral.
+ * use the firm's slate → teal; only Lumina's page uses Lumina's gold.
  */
 
 export interface ShareCard {
@@ -31,20 +31,32 @@ export const shareCards = {
   },
   services: {
     eyebrow: 'Services',
+    title: 'Help that leaves you owning the result',
+    alt: 'Effuse Labs Services — Help that leaves you owning the result',
+    variant: 'effuse',
+  },
+  selfHosting: {
+    eyebrow: 'Self-hosting & open-source support',
     title: 'Own your software. Skip the upkeep.',
-    alt: 'Effuse Labs Services — Own your software. Skip the upkeep.',
+    alt: 'Effuse Labs Self-hosting — Own your software. Skip the upkeep.',
+    variant: 'effuse',
+  },
+  brandAndWeb: {
+    eyebrow: 'Brand & web',
+    title: 'Brands and websites that work for everyone who visits.',
+    alt: 'Effuse Labs Brand & web — Brands and websites that work for everyone who visits.',
     variant: 'effuse',
   },
   about: {
     eyebrow: 'About Effuse Labs',
-    title: 'Two ways to stop renting your software',
-    alt: 'About Effuse Labs — Two ways to stop renting your software',
+    title: 'Software you own, and a web presence that works',
+    alt: 'About Effuse Labs — Software you own, and a web presence that works',
     variant: 'effuse',
   },
   lumina: {
     eyebrow: 'Lumina · by Effuse Labs',
-    title: 'Illuminate your growth with an all‑in‑one platform',
-    alt: 'Lumina by Effuse Labs — Illuminate your growth with an all-in-one platform',
+    title: 'Booking, clients and staff for salons and barbershops',
+    alt: 'Lumina by Effuse Labs — Booking, clients and staff for salons and barbershops',
     variant: 'lumina',
   },
   /*
