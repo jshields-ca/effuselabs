@@ -24,7 +24,8 @@ Our brand is the thoughtful fusion of two archetypes: **The Sage & The Creator**
 
 ### 1.2 Tagline
 
-- **Primary Tagline:** Intelligent Software for Small Business Growth.
+- **Primary Tagline:** Own your software. We'll keep it running.
+- **Retired:** "Intelligent Software for Small Business Growth" (December 2026). See `docs/VOICE.md` §7; "intelligent" is on its avoid list.
 
 ### 1.3 Core Messaging Pillars
 

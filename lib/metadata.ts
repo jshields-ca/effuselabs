@@ -1,3 +1,4 @@
+import { xHandle } from '@/content/site'
 import type { Metadata } from 'next'
 
 /**
@@ -38,6 +39,7 @@ export function pageMetadata({
     },
     twitter: {
       card: 'summary_large_image',
+      site: xHandle,
       title,
       description,
     },

@@ -1,6 +1,6 @@
 # Effuse Labs
 
-**Intelligent software for small business growth.**
+**Own your software. We'll keep it running.**
 
 [effuse.io](https://effuse.io) · Winnipeg, Manitoba
 

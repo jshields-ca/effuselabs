@@ -48,6 +48,7 @@ const VARIANTS = {
       ).toString('base64')}`,
     logoWidth: 340,
     logoHeight: 340,
+    canvas: surface.deep,
     bar: gradients.effuse,
     eyebrow: brand.teal,
     glowLeft: brand.teal,
@@ -65,6 +66,12 @@ const VARIANTS = {
       ).toString('base64')}`,
     logoWidth: 400,
     logoHeight: 200,
+    /*
+     * Lumina's own ink, not this site's canvas: the card travels on its own,
+     * away from the Effuse Labs page around it, so it shows the product the
+     * way the product looks — gold on ink.
+     */
+    canvas: product.lumina.ink,
     bar: gradients.lumina,
     eyebrow: product.lumina.gold,
     glowLeft: product.lumina.gold,
@@ -101,7 +108,7 @@ export async function renderShareCard(card: ShareCard) {
           height: '100%',
           display: 'flex',
           position: 'relative',
-          backgroundColor: surface.deep,
+          backgroundColor: v.canvas,
           // Light entering from the upper left and pooling to the right — the
           // same composition as the homepage hero.
           backgroundImage: [

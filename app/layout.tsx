@@ -52,8 +52,13 @@ const publicSans = Public_Sans({
  * to summarize the company. It lives in content/site.ts so the manifest and
  * the structured data below say the same thing.
  */
+/*
+ * Sentence case and a colon, per docs/VOICE.md, in the hero eyebrow's own
+ * words. This is the homepage's og:title, so it is what a shared link leads
+ * with under the card.
+ */
 const SITE_TITLE =
-  'Effuse Labs - Software for Small Business, Self-Hosted and Fully Managed'
+  'Effuse Labs: software for small business, self-hosted and fully managed'
 
 export const metadata: Metadata = {
   ...pageMetadata({
