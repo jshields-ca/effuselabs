@@ -138,4 +138,9 @@ export const socialLinks: SocialLink[] = [
  */
 export const repos = {
   lumina: 'https://github.com/effuselabs/lumina',
+  /*
+   * The Effuse Labs GitHub organization. Link here or to a product repo,
+   * never to this site's own repository (Jeremy, 2026-12-04).
+   */
+  org: 'https://github.com/effuselabs',
 } as const
