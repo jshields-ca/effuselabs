@@ -5,6 +5,7 @@ import {
   HeroSection,
   PhilosophySection,
 } from '@/components/sections'
+import { services } from '@/content/services'
 import { contact } from '@/content/site'
 import {
   AccentBar,
@@ -19,8 +20,8 @@ import {
   Pour,
   Text,
 } from '@/components/ui'
-import { Check, Server } from 'lucide-react'
-import Image from 'next/image'
+import { Check } from 'lucide-react'
+import { FirstLight } from '@/components/product/FirstLight'
 
 export default function Home() {
   return (
@@ -78,53 +79,30 @@ export default function Home() {
                 <div>
                   <H3 className="mb-4 text-effuse-parchment">Lumina</H3>
                   <Text className="mb-6 text-effuse-parchment leading-relaxed font-normal">
-                    An all-in-one platform for salons and barbershops. Lumina
-                    replaces a patchwork of apps with one place to manage
-                    bookings, financials and client relationships. It&apos;s
-                    open source and free to run yourself — or we host and manage
-                    it for you.
+                    Booking, clients and staff for salons and barbershops.
+                    Lumina is open source and free to run yourself, with managed
+                    hosting and support from us planned for salons that would
+                    rather not. It&apos;s pre-release and being rebuilt in the
+                    open.
                   </Text>
                   <ul className="space-y-2 mb-6">
-                    <li className="flex items-center">
-                      <Check
-                        className="mr-2 h-4 w-4 flex-shrink-0 text-effuse-gold"
-                        aria-hidden="true"
-                        strokeWidth={2.5}
-                      />
-                      <Text className="text-sm text-effuse-parchment">
-                        Intelligent dashboard with AI insights
-                      </Text>
-                    </li>
-                    <li className="flex items-center">
-                      <Check
-                        className="mr-2 h-4 w-4 flex-shrink-0 text-effuse-gold"
-                        aria-hidden="true"
-                        strokeWidth={2.5}
-                      />
-                      <Text className="text-sm text-effuse-parchment">
-                        Flexible financials for commission & chair rental
-                      </Text>
-                    </li>
-                    <li className="flex items-center">
-                      <Check
-                        className="mr-2 h-4 w-4 flex-shrink-0 text-effuse-gold"
-                        aria-hidden="true"
-                        strokeWidth={2.5}
-                      />
-                      <Text className="text-sm text-effuse-parchment">
-                        Seamless online booking integration
-                      </Text>
-                    </li>
-                    <li className="flex items-center">
-                      <Check
-                        className="mr-2 h-4 w-4 flex-shrink-0 text-effuse-gold"
-                        aria-hidden="true"
-                        strokeWidth={2.5}
-                      />
-                      <Text className="text-sm text-effuse-parchment">
-                        Unified POS & CRM system
-                      </Text>
-                    </li>
+                    {[
+                      'Online booking that never double-books a chair',
+                      'Front-desk calendar with check-in, rebook and move',
+                      '“Today” for owners, “My day” for each stylist',
+                      'Safe on a shared front-desk screen',
+                    ].map(item => (
+                      <li key={item} className="flex items-center">
+                        <Check
+                          className="mr-2 h-4 w-4 flex-shrink-0 text-lumina-gold"
+                          aria-hidden="true"
+                          strokeWidth={2.5}
+                        />
+                        <Text className="text-sm text-effuse-parchment">
+                          {item}
+                        </Text>
+                      </li>
+                    ))}
                   </ul>
                   <Button
                     variant="primary"
@@ -144,17 +122,12 @@ export default function Home() {
                   one and not the other.
                 */}
                 <div className="flex flex-col items-center justify-center rounded-lg bg-surface-deep p-8 text-center">
-                  <Image
-                    src="/brand/lumina-mark.png"
-                    alt=""
-                    aria-hidden="true"
-                    width={800}
-                    height={558}
-                    className="h-20 w-auto"
-                  />
-                  <H3 className="mt-4 text-effuse-parchment">Lumina</H3>
+                  <FirstLight size={112} className="text-effuse-parchment" />
+                  <p className="mt-2 font-display text-h3 font-semibold text-effuse-parchment">
+                    Lumina
+                  </p>
                   <Text className="mt-2 text-effuse-parchment/70">
-                    Illuminating Business Growth
+                    Pre-release · Open source · AGPL
                   </Text>
                 </div>
               </div>
@@ -164,20 +137,11 @@ export default function Home() {
       </SectionContainer>
 
       {/*
-        Solutions Section
-
-        This used to re-pitch Lumina under a vaguer header, immediately after
-        the Products section already pitched Lumina — the same offering
-        twice, which a design-committee content review flagged as the
-        biggest structural gap on the site: Effuse Labs has two real lines
-        of business (Lumina, and self-hosting/open-source support for other
-        businesses), and the second one appeared nowhere but a hero eyebrow
-        tag. Rewritten in place — same component, same slot, no new route or
-        nav change, since that's stage-6 scope — to actually describe it.
-
-        Copy here is draft, per docs/ROADMAP.md's placeholder-content
-        policy: written to read as real copy, not lorem ipsum, but not
-        final — the real pass is stage 6, with Jeremy's own words.
+        Services. This slot used to hold a single card for self-hosting —
+        the firm's second line of business, which before that appeared
+        nowhere but a hero eyebrow. With brand and web added there are two
+        services; both cards read from content/services.ts, the same source
+        as /services and the footer, so the three can't drift apart.
       */}
       <SectionContainer id="solutions" background="base" padding="lg">
         <Reveal>
@@ -188,105 +152,56 @@ export default function Home() {
             <Text className="text-effuse-parchment/70 max-w-2xl mx-auto text-lg leading-relaxed font-normal">
               Not every business needs software built from scratch. Sometimes
               the right fix is taking back control of the tools you already pay
-              for, month after month.
+              for, or a brand and website that finally work for everyone.
             </Text>
           </div>
 
-          <Grid cols={1} gap="lg" className="max-w-2xl mx-auto">
-            <GridItem>
-              <Card
-                variant="elevated"
-                className="h-full p-8 text-center bg-surface-raised border-surface-border"
-              >
-                <div
-                  className="-mx-8 -mt-8 mb-6 h-1.5 rounded-t-lg bg-gradient-to-r from-effuse-slate to-effuse-teal"
-                  aria-hidden
-                />
-                <div className="flex flex-col h-full">
-                  <div className="mb-4 flex flex-col items-center justify-center md:min-h-[140px]">
-                    <span className="mb-3 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-effuse-teal/10 text-effuse-teal ring-1 ring-effuse-teal/25">
-                      <Server
-                        className="h-7 w-7"
-                        aria-hidden="true"
-                        strokeWidth={1.75}
-                      />
-                    </span>
-                    <H3 className="text-effuse-parchment text-center text-xl font-semibold">
-                      Open-Source & Self-Hosted Software
-                    </H3>
-                  </div>
-                  <ul className="space-y-2 mb-4 text-left min-h-[120px]">
-                    <li className="flex items-start gap-2">
-                      <svg
-                        aria-hidden
-                        className="mt-0.5 h-5 w-5 text-effuse-gold"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 111.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      <Text as="span" className="text-sm text-effuse-parchment">
-                        No per-seat fees that creep every year
-                      </Text>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <svg
-                        aria-hidden
-                        className="mt-0.5 h-5 w-5 text-effuse-gold"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 111.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      <Text as="span" className="text-sm text-effuse-parchment">
-                        Your data stays on infrastructure you control
-                      </Text>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <svg
-                        aria-hidden
-                        className="mt-0.5 h-5 w-5 text-effuse-gold"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 111.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      <Text as="span" className="text-sm text-effuse-parchment">
-                        Updates, backups and monitoring handled for you
-                      </Text>
-                    </li>
-                  </ul>
+          <Grid cols={2} gap="lg" className="max-w-5xl mx-auto">
+            {services.map(service => (
+              <GridItem key={service.href}>
+                <Card
+                  variant="elevated"
+                  className="flex h-full flex-col p-8 bg-surface-raised border-surface-border"
+                >
+                  <div
+                    className="-mx-8 -mt-8 mb-6 h-1.5 rounded-t-lg bg-gradient-to-r from-effuse-slate to-effuse-teal"
+                    aria-hidden
+                  />
+                  <H3 className="mb-3 text-effuse-parchment text-xl font-semibold">
+                    {service.name}
+                  </H3>
                   <Text className="mb-6 text-effuse-parchment leading-relaxed">
-                    Subscription software adds up, and the moment you stop
-                    paying, you lose access to your own data. We set up
-                    open-source alternatives to the tools you&apos;re renting,
-                    host them on a server sourced to fit your needs — in Canada
-                    if you prefer — and keep them running on a monthly retainer.
-                    You own what you run, without having to run it yourself.
+                    {service.summary}
                   </Text>
+                  <ul className="space-y-2 mb-8">
+                    {service.points.map(point => (
+                      <li key={point} className="flex items-start gap-2">
+                        <Check
+                          className="mt-1 h-4 w-4 flex-shrink-0 text-effuse-gold"
+                          aria-hidden="true"
+                          strokeWidth={2.5}
+                        />
+                        <Text
+                          as="span"
+                          className="text-sm text-effuse-parchment"
+                        >
+                          {point}
+                        </Text>
+                      </li>
+                    ))}
+                  </ul>
                   <Button
                     variant="primary"
                     size="sm"
-                    href="/services"
-                    className="mt-auto"
+                    href={service.href}
+                    className="mt-auto self-start"
                   >
-                    Learn More About Our Services
+                    See the details
+                    <span className="sr-only">: {service.name}</span>
                   </Button>
-                </div>
-              </Card>
-            </GridItem>
+                </Card>
+              </GridItem>
+            ))}
           </Grid>
         </Reveal>
       </SectionContainer>

@@ -80,15 +80,15 @@ export default function AboutPage() {
           <div className="mx-auto max-w-3xl">
             <Eyebrow className="mb-3 text-effuse-teal">What we do</Eyebrow>
             <H2 className="mb-6 text-effuse-parchment">
-              Two ways to stop renting your software
+              Software you own, and a web presence that works
             </H2>
             <div className="space-y-6">
               <Text className="text-effuse-parchment">
                 <strong className="text-effuse-parchment">Lumina</strong> is our
-                own product: an open-source, self-hostable platform for salons
-                and barbershops, covering booking, clients, staff and
-                financials. Free to run yourself; we host and support it for
-                businesses that would rather we did.
+                own product: open-source, self-hostable booking, client and
+                staff software for salons and barbershops, pre-release and being
+                rebuilt in the open. Free to run yourself, with managed hosting
+                and support from us planned for salons that would rather not.
               </Text>
               <Text className="text-effuse-parchment">
                 <strong className="text-effuse-parchment">
@@ -100,6 +100,13 @@ export default function AboutPage() {
                 alternatives, host them on a server sourced to fit your needs,
                 and manage them on an ongoing retainer — so you own what you run
                 without having to run it yourself.
+              </Text>
+              <Text className="text-effuse-parchment">
+                <strong className="text-effuse-parchment">Brand and web</strong>{' '}
+                is where it started: Jeremy has been building websites since
+                2000. We develop brands, design and build websites, and review
+                existing sites for accessibility, structure and speed, all to
+                the same standard this site is held to.
               </Text>
             </div>
           </div>

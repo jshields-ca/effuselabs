@@ -1,141 +1,222 @@
-import ProductPageTemplate from '@/components/product/ProductPageTemplate'
-import { contact, repos } from '@/content/site'
-import { product } from '@/lib/design/tokens'
-import {
-  FeatureBreakdownSection,
-  FinalCTASection,
-  PainSolutionSection,
-} from '@/components/sections'
+import { SectionContainer } from '@/components/layout'
+import { FirstLight } from '@/components/product/FirstLight'
+import { LuminaHorizon } from '@/components/product/LuminaHorizon'
+import { FeatureBreakdownSection, FinalCTASection } from '@/components/sections'
+import { AccentBar, Button, H1, H2, Reveal, Text } from '@/components/ui'
+import { luminaFrontDesk, luminaPhases } from '@/content/lumina'
+import { repos } from '@/content/site'
+import { shareCards } from '@/content/social'
+import { emission } from '@/lib/design/tokens'
 import { pageMetadata } from '@/lib/metadata'
 import {
+  CalendarClock,
   CalendarDays,
-  ChartLine,
-  CreditCard,
-  Frown,
-  Package,
-  Smartphone,
-  Sparkles,
-  Users,
+  EyeOff,
+  LayoutDashboard,
+  Palette,
+  PhoneCall,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Lumina — Effuse Labs',
   description:
-    'Lumina is an open-source platform for salons and barbershops, now in development at Effuse Labs.',
+    'Lumina is open-source booking, client and staff software for salons and barbershops, free to self-host. Pre-release, and being rebuilt in the open at Effuse Labs.',
   path: '/products/lumina',
 })
 
+/*
+ * What open source means for a salon, in its terms. Each line follows from
+ * the AGPL as Lumina's README states it, not from a promise about pricing.
+ */
+const OPEN_SOURCE_BENEFITS = [
+  {
+    title: 'Your records stay yours',
+    copy: 'Bookings and client details live in a database you control. No price change or cancelled plan can take them away.',
+  },
+  {
+    title: 'It can’t be taken away',
+    copy: 'Run it, change it and host it yourself, for free and for good. If a vendor disappears, the software doesn’t go with it.',
+  },
+  {
+    title: 'It stays open',
+    copy: 'Anyone who offers a modified Lumina to others over the internet has to share their changes too. That keeps it open no matter who runs it, including us.',
+  },
+]
+
+/* One icon per front-desk feature, in content/lumina.ts order. */
+const FRONT_DESK_ICONS: LucideIcon[] = [
+  CalendarClock,
+  PhoneCall,
+  CalendarDays,
+  LayoutDashboard,
+  Palette,
+  EyeOff,
+]
+
+/*
+ * Lumina's page, rewritten against the product's own plan (content/lumina.ts
+ * says where each line comes from). The structure follows what a salon owner
+ * needs to know about software that isn't finished: what it is, what works,
+ * what doesn't yet, where it's going, and what it will cost them to own.
+ *
+ * Lumina's colours here are its own, gold on ink with First Light, not the
+ * gold → coral it wore before its rebuild. The page still sits inside the
+ * Effuse Labs frame (slate canvas, parchment type); only the accents are
+ * Lumina's.
+ */
 export default function LuminaProductPage() {
   return (
-    <ProductPageTemplate
-      hero={{
-        logoSrc: '/brand/lumina-mark.png',
-        logoAlt: '',
-        logoWidth: 800,
-        logoHeight: 558,
-        productName: 'Lumina',
-        headline: 'Illuminate your growth with an all‑in‑one platform',
-        subheadline:
-          'Replace the patchwork of apps with a single, elegant system for bookings, financials, and client relationships.',
-        primaryCtaLabel: 'Start a Conversation',
-        primaryCtaHref: '/#contact',
-        secondaryCtaLabel: 'View on GitHub',
-        secondaryCtaHref: repos.lumina,
-        accentGradient: {
-          from: product.lumina.gold,
-          to: product.lumina.coral,
-        },
-      }}
-    >
-      <PainSolutionSection
-        problem={{
-          heading: 'Managing multiple systems is exhausting',
-          description:
-            'Juggling separate apps for bookings, payments, inventory, and marketing creates inefficiencies, data silos, and endless frustration.',
-          icon: Frown,
-        }}
-        solution={{
-          heading: 'One platform, unlimited potential',
-          description:
-            'Lumina unifies everything you need in a single, intuitive platform designed specifically for salon and barbershop workflows.',
-          icon: Sparkles,
-        }}
-        bullets={[
-          'Eliminate data entry between systems',
-          'Reduce monthly software costs by 60%',
-          'Get real-time insights across your business',
-          'Scale without adding complexity',
-        ]}
-      />
+    <>
+      <section
+        id="product-hero"
+        className="relative isolate overflow-hidden bg-surface-deep"
+      >
+        {/*
+          The hero's one light source is Lumina's sun, low on the horizon at
+          the right — a static radial wash, not an animation, so there is
+          nothing to gate on reduced motion.
+        */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background: `radial-gradient(900px 420px at 78% 92%, ${emission.luminaSun}, transparent 65%)`,
+          }}
+        />
+        <div className="relative mx-auto grid max-w-7xl items-end gap-12 px-4 pb-20 pt-24 sm:px-6 md:grid-cols-[1.4fr_1fr] lg:px-8 lg:pt-32">
+          <div>
+            <p className="mb-6 flex items-center gap-3 text-eyebrow font-medium uppercase text-lumina-gold">
+              <AccentBar size="sm" variant="lumina" />
+              {shareCards.lumina.eyebrow}
+            </p>
+            <H1 className="mb-6 text-effuse-parchment">
+              {shareCards.lumina.title}
+            </H1>
+            <Text className="mb-10 max-w-2xl text-body-lg text-effuse-parchment">
+              Lumina is open-source software a salon can own instead of rent.
+              It&apos;s free to run yourself, and we plan to offer managed
+              hosting and support for salons that would rather not. It&apos;s in
+              active development, and built in the open.
+            </Text>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Button variant="primary" size="lg" href="/#contact">
+                Ask about early access
+              </Button>
+              <Button variant="secondary" size="lg" href={repos.lumina}>
+                Follow it on GitHub
+              </Button>
+            </div>
+          </div>
+          <div className="hidden justify-center text-effuse-parchment md:flex">
+            <FirstLight size={280} label="Lumina" />
+          </div>
+        </div>
+        {/* The mark's horizon, carried across the whole page width. */}
+        <div
+          aria-hidden="true"
+          className="h-px bg-gradient-to-r from-transparent via-effuse-parchment/40 to-transparent"
+        />
+      </section>
+
+      {/*
+        Why it exists, said once and plainly. This replaced a "what works
+        today / what isn't there yet" ledger: accurate, but it went stale
+        with every release, and the repository already keeps that detail
+        current (Jeremy, 2026-12-04).
+      */}
+      <SectionContainer id="why" background="base" padding="xl">
+        <Reveal>
+          <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[1fr_1.2fr]">
+            <div>
+              <AccentBar size="md" variant="lumina" className="mb-6" />
+              <H2 className="text-effuse-parchment">
+                Why we&apos;re building it
+              </H2>
+            </div>
+            <div className="space-y-6">
+              <Text className="text-effuse-parchment">
+                Salons and barbershops are the kind of business the software
+                industry rents to. A monthly fee that only goes up, a client
+                list that lives in someone else&apos;s system, and features
+                designed for the biggest chains rather than a shop with four
+                chairs.
+              </Text>
+              <Text className="text-effuse-parchment">
+                Lumina is the other way round. One place for the front desk,
+                built around how a salon actually runs its day, that the salon
+                can own outright: the software, the data and the decision about
+                where it runs. It&apos;s accessible by design, so it works for
+                every stylist and every client, including the ones most software
+                forgets.
+              </Text>
+            </div>
+          </div>
+        </Reveal>
+      </SectionContainer>
 
       <FeatureBreakdownSection
-        heading="Everything you need, beautifully integrated"
-        subheading="From client acquisition to financial reporting, Lumina handles it all with salon-specific intelligence."
-        items={[
-          {
-            icon: CalendarDays,
-            title: 'Smart Booking System',
-            description:
-              'AI-powered scheduling that learns your preferences, reduces no-shows, and maximizes chair utilization.',
-          },
-          {
-            icon: CreditCard,
-            title: 'Integrated Payments',
-            description:
-              'Accept payments, track tips, manage splits, and handle refunds without leaving the platform.',
-          },
-          {
-            icon: ChartLine,
-            title: 'Business Intelligence',
-            description:
-              'Real-time dashboards showing revenue trends, client retention, and performance metrics that matter.',
-          },
-          {
-            icon: Users,
-            title: 'Client Relationship Management',
-            description:
-              'Build lasting relationships with automated follow-ups, preference tracking, and personalized communications.',
-          },
-          {
-            icon: Package,
-            title: 'Inventory Management',
-            description:
-              'Track product levels, automate reorders, and integrate with suppliers for seamless operations.',
-          },
-          {
-            icon: Smartphone,
-            title: 'Mobile-First Design',
-            description:
-              'Full functionality on any device, with offline capabilities for uninterrupted service.',
-          },
-        ]}
+        id="front-desk"
+        background="raised"
+        heading="What Lumina is built to do"
+        subheading="The front desk first, because that's where a salon's day actually happens."
+        items={luminaFrontDesk.map((feature, index) => ({
+          ...feature,
+          icon: FRONT_DESK_ICONS[index] ?? CalendarDays,
+        }))}
         variant="grid"
       />
 
-      {/*
-        This used to be two back-to-back blocks — a "Coming Soon" pricing
-        placeholder and a "Ready to transform your salon?" final CTA — each
-        with its own "Get in Touch" button pointed at the same anchor. Jeremy
-        flagged the repetition after a mobile read-through: two consecutive
-        sections asking the same question reads as unfinished, not thorough.
-        Folded into one: the AGPL/self-hosting fact (which the page still
-        needs to state explicitly for the technical evaluator this design
-        plan names as a secondary audience) now lives inside the closing
-        CTA's own description instead of a separate section above it.
-      */}
-      <FinalCTASection
-        heading="Ready to transform your salon?"
-        description="Lumina is open-source and self-hostable under AGPL-3.0 — run it yourself for free, or let us host and support it for you. We're in active development: get in touch to be among the first to experience it."
-        primaryCta={{
-          label: 'Get in Touch',
-          href: '/#contact',
-        }}
-        secondaryCta={{
-          label: 'Learn More',
-          href: `mailto:${contact.email}`,
-        }}
+      <LuminaHorizon
+        phases={luminaPhases}
+        planHref={`${repos.lumina}/blob/main/docs/PLAN.md`}
       />
-    </ProductPageTemplate>
+
+      <SectionContainer id="open-source" background="raised" padding="xl">
+        <Reveal>
+          <div className="mx-auto mb-12 max-w-3xl">
+            <AccentBar size="md" variant="lumina" className="mb-6" />
+            <H2 className="mb-6 text-effuse-parchment">
+              Free to run yourself. Ours to run for you, if you&apos;d rather.
+            </H2>
+            <Text className="text-effuse-parchment">
+              Lumina is open source under the GNU AGPL. That isn&apos;t a
+              technicality. It changes what a salon can count on:
+            </Text>
+          </div>
+          <ul className="mx-auto grid max-w-5xl gap-10 md:grid-cols-3">
+            {OPEN_SOURCE_BENEFITS.map(benefit => (
+              <li key={benefit.title}>
+                <h3 className="mb-3 font-display text-h4 font-semibold text-lumina-gold">
+                  {benefit.title}
+                </h3>
+                <Text className="text-effuse-parchment">{benefit.copy}</Text>
+              </li>
+            ))}
+          </ul>
+          <Text className="mx-auto mt-12 max-w-3xl text-effuse-parchment">
+            Most salons won&apos;t want to look after a server, and
+            shouldn&apos;t have to. Managed hosting and support is how Effuse
+            Labs plans to sustain Lumina, the same way we{' '}
+            <Link
+              href="/services/self-hosting"
+              className="text-effuse-teal underline underline-offset-2"
+            >
+              host and manage other open-source software
+            </Link>{' '}
+            for small businesses.
+          </Text>
+        </Reveal>
+      </SectionContainer>
+
+      <FinalCTASection
+        heading="Interested in early access?"
+        description="Lumina is in active development. Tell us about your salon or barbershop and how your front desk works today, and we'll let you know when early access opens. Questions are welcome too."
+        primaryCta={{ label: 'Ask about early access', href: '/#contact' }}
+        secondaryCta={{ label: 'Follow it on GitHub', href: repos.lumina }}
+      />
+    </>
   )
 }

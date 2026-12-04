@@ -1,300 +1,146 @@
-import ProductPageTemplate from '@/components/product/ProductPageTemplate'
-import { brand } from '@/lib/design/tokens'
+import { SectionContainer } from '@/components/layout'
+import { FinalCTASection } from '@/components/sections'
 import {
-  FeatureBreakdownSection,
-  FinalCTASection,
-  PainSolutionSection,
-  ToolShowcaseSection,
-} from '@/components/sections'
-import type { ShowcaseTool } from '@/components/sections'
+  AccentBar,
+  Button,
+  H1,
+  H2,
+  LuminousField,
+  Reveal,
+  Text,
+} from '@/components/ui'
+import { services } from '@/content/services'
+import { shareCards } from '@/content/social'
 import { pageMetadata } from '@/lib/metadata'
-import {
-  ArrowRightLeft,
-  Cloud,
-  Database,
-  HardDrive,
-  LifeBuoy,
-  MessagesSquare,
-  Search,
-  ServerCog,
-  ShieldCheck,
-  Users,
-} from 'lucide-react'
+import { Check, PenTool, Server } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 /*
- * Draft copy throughout, per docs/ROADMAP.md's placeholder-content policy.
- * This route exists so "Services" in the nav points somewhere real instead
- * of a homepage anchor re-describing Lumina — see the design-committee
- * content review that found the site represented only one of Effuse Labs'
- * two lines of business. Real copywriting is stage-6 work; this proves the
- * structure.
+ * The services hub. /services used to be the self-hosting page outright; with
+ * a second service (brand and web) it becomes the fork in the road, and each
+ * service keeps a page of its own with room to explain itself.
+ *
+ * The two services are laid out as lanes side by side rather than as cards
+ * in a grid: they are the only two, they're peers, and the thing a visitor
+ * is doing here is choosing between them. What joins them is said once, above
+ * both — the common thread is ownership, which is also the firm's.
+ *
+ * DRAFT COPY for Jeremy's review (service descriptions carry business
+ * meaning).
  */
 export const metadata: Metadata = pageMetadata({
   title: 'Services — Effuse Labs',
   description:
-    'We set up, host and manage open-source alternatives to the subscription software your business depends on — you own it, we keep it running.',
+    'Self-hosted open-source software we set up and run for you, and brand and website work built to accessibility standards. Either way, you own the result.',
   path: '/services',
 })
 
-/*
- * A deliberately wide sample, not an exhaustive one — see
- * ToolShowcaseSection's own comment for why breadth is the point. Icons
- * live in public/icons/services/, fetched once from the dashboard-icons
- * project rather than pulled from a third-party CDN at request time.
- */
-const SHOWCASE_TOOLS: ShowcaseTool[] = [
-  {
-    name: 'Paperless-ngx',
-    category: 'Document archiving',
-    href: 'https://docs.paperless-ngx.com',
-    icon: 'paperless-ngx.svg',
-  },
-  {
-    name: 'Stirling PDF',
-    category: 'PDF tools',
-    href: 'https://www.stirlingpdf.com',
-    icon: 'stirling-pdf.svg',
-  },
-  {
-    name: 'Vaultwarden',
-    category: 'Password management',
-    href: 'https://github.com/dani-garcia/vaultwarden',
-    icon: 'vaultwarden.svg',
-  },
-  {
-    name: 'Outline',
-    category: 'Wiki & knowledge base',
-    href: 'https://www.getoutline.com',
-    icon: 'outline.svg',
-  },
-  {
-    name: 'AFFiNE',
-    category: 'Notes & knowledge',
-    href: 'https://affine.pro',
-    icon: 'affine.svg',
-  },
-  {
-    name: 'Plane',
-    category: 'Project management',
-    href: 'https://plane.so',
-    icon: 'plane.svg',
-  },
-  {
-    name: 'OpenProject',
-    category: 'Project management',
-    href: 'https://www.openproject.org',
-    icon: 'openproject.svg',
-  },
-  {
-    name: 'Odoo',
-    category: 'ERP & business apps',
-    href: 'https://www.odoo.com',
-    icon: 'odoo.svg',
-  },
-  {
-    name: 'Rocket.Chat',
-    category: 'Team communication',
-    href: 'https://www.rocket.chat',
-    icon: 'rocket-chat.svg',
-  },
-  {
-    name: 'Umami',
-    category: 'Privacy-first analytics',
-    href: 'https://umami.is',
-    icon: 'umami.svg',
-  },
-  {
-    name: 'Postiz',
-    category: 'Social media scheduling',
-    href: 'https://postiz.com',
-    icon: 'postiz.svg',
-  },
-  {
-    name: 'Nextcloud',
-    category: 'Cloud storage & files',
-    href: 'https://nextcloud.com',
-    icon: 'nextcloud.svg',
-  },
-  {
-    name: 'Formbricks',
-    category: 'Surveys & feedback',
-    href: 'https://formbricks.com',
-    icon: 'formbricks.svg',
-  },
-  {
-    name: 'Akaunting',
-    category: 'Accounting & invoicing',
-    href: 'https://akaunting.com',
-    icon: 'akaunting.svg',
-  },
-  {
-    name: 'Invoice Ninja',
-    category: 'Invoicing & payments',
-    href: 'https://invoiceninja.com',
-    icon: 'invoice-ninja.svg',
-  },
-  {
-    name: 'Zammad',
-    category: 'Helpdesk & ticketing',
-    href: 'https://zammad.org',
-    icon: 'zammad.svg',
-  },
-  {
-    name: 'Documenso',
-    category: 'E-signatures',
-    href: 'https://documenso.com',
-    icon: 'documenso.svg',
-  },
-  {
-    name: 'Cal.com',
-    category: 'Appointment scheduling',
-    href: 'https://cal.com',
-    icon: 'cal-com.svg',
-  },
-  {
-    name: 'InvenTree',
-    category: 'Inventory management',
-    href: 'https://docs.inventree.org',
-    icon: 'inventree.svg',
-  },
-  {
-    name: 'Planka',
-    category: 'Kanban boards',
-    href: 'https://planka.app',
-    icon: 'planka.svg',
-  },
-]
+const ICONS: Record<string, LucideIcon> = {
+  '/services/self-hosting': Server,
+  '/services/brand-and-web': PenTool,
+}
 
 export default function ServicesPage() {
   return (
-    <ProductPageTemplate
-      hero={{
-        headline: 'Own your software. Skip the upkeep.',
-        subheadline:
-          "We replace the subscriptions you're renting with open-source software you own — then handle the updates, backups and support, so owning it never becomes another job.",
-        primaryCtaLabel: 'Talk about your stack',
-        primaryCtaHref: '/#contact',
-        accentGradient: {
-          from: brand.slate,
-          to: brand.teal,
-        },
-      }}
-    >
-      <PainSolutionSection
-        problem={{
-          heading: 'Subscription costs that only go up',
-          description:
-            'Every tool your business runs on is another monthly line item, and most of them creep every year. Cancel, and you lose access to your own data.',
-          icon: Cloud,
-        }}
-        solution={{
-          heading: 'Software you own, managed for you',
-          description:
-            "We move you to open-source alternatives that do the same job — except the software and the data are yours. Self-hosting has always had a catch: someone has to look after it. That's us.",
-          icon: ShieldCheck,
-        }}
-        bullets={[
-          'No per-seat fees that creep every year',
-          'Your data stays on infrastructure you control',
-          'Updates, backups and monitoring handled for you',
-          'Leave any time, with everything — no lock-in, including to us',
-          'Canadian hosting available',
-          'Works alongside Lumina, or entirely on its own',
-        ]}
-      />
+    <>
+      <section className="relative isolate overflow-hidden bg-surface-deep">
+        <LuminousField intensity="section" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pt-32">
+          <div className="max-w-3xl">
+            <p className="mb-6 flex items-center gap-3 text-eyebrow font-medium uppercase text-effuse-teal">
+              <AccentBar size="sm" variant="effuse" />
+              {shareCards.services.eyebrow}
+            </p>
+            <H1 className="mb-6 text-effuse-parchment">
+              {shareCards.services.title}
+            </H1>
+            <Text className="max-w-2xl text-body-lg text-effuse-parchment">
+              For small and local businesses that would rather own their tools
+              than rent them. Two kinds of work, one rule: when we&apos;re done,
+              it&apos;s yours. Your software, your data, your brand and your
+              website, with no lock-in, including to us.
+            </Text>
+          </div>
+        </div>
+      </section>
 
-      {/*
-        Self-hosting's honest objection is "who maintains it?" — this section
-        is the answer, and the reason to hire someone rather than follow a
-        tutorial. Grid variant, four steps, so it never leaves an orphan
-        card in the two-column layout.
-      */}
-      <FeatureBreakdownSection
-        id="how-it-works"
-        background="raised"
-        heading="How it works"
-        subheading="Self-hosted doesn't have to mean self-managed. You get the control; we take the maintenance."
-        items={[
-          {
-            icon: Search,
-            title: 'Look',
-            description:
-              "We review what you're paying for today, what your team actually uses, and what's worth replacing — and what isn't.",
-          },
-          {
-            icon: ServerCog,
-            title: 'Host',
-            description:
-              'We source a server sized to your needs and requirements — including Canadian hosting if you want your data to stay in Canada.',
-          },
-          {
-            icon: ArrowRightLeft,
-            title: 'Move',
-            description:
-              'We set up the open-source replacement, migrate your data, and get your team comfortable with it before anything is switched off.',
-          },
-          {
-            icon: LifeBuoy,
-            title: 'Run',
-            description:
-              'On a monthly retainer, we keep it updated, patched, backed up and monitored — and we test that the backups actually restore. You have one number to call.',
-          },
-        ]}
-      />
+      <SectionContainer id="service-lanes" background="base" padding="xl">
+        <div className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-xl border border-surface-border bg-surface-border md:grid-cols-2">
+          {services.map((service, index) => {
+            const Icon = ICONS[service.href] ?? Server
+            return (
+              <Reveal
+                key={service.href}
+                order={index}
+                className="flex flex-col bg-surface-base p-8 lg:p-12"
+              >
+                <span className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-effuse-teal/10 text-effuse-teal ring-1 ring-effuse-teal/25">
+                  <Icon
+                    className="h-6 w-6"
+                    aria-hidden="true"
+                    strokeWidth={1.75}
+                  />
+                </span>
+                <H2 className="mb-2 text-h3 text-effuse-parchment">
+                  <Link
+                    href={service.href}
+                    className="hover:text-effuse-teal focus-visible:text-effuse-teal"
+                  >
+                    {service.name}
+                  </Link>
+                </H2>
+                <p className="mb-6 font-display text-h4 font-medium text-effuse-teal">
+                  {service.headline}
+                </p>
+                <Text className="mb-6 text-effuse-parchment">
+                  {service.summary}
+                </Text>
+                <ul className="mb-10 space-y-3">
+                  {service.points.map(point => (
+                    <li key={point} className="flex items-start gap-3">
+                      <Check
+                        className="mt-1 h-4 w-4 flex-shrink-0 text-effuse-gold"
+                        aria-hidden="true"
+                        strokeWidth={2.5}
+                      />
+                      <Text as="span" className="text-effuse-parchment">
+                        {point}
+                      </Text>
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  variant="secondary"
+                  href={service.href}
+                  className="mt-auto self-start"
+                >
+                  See the details
+                  <span className="sr-only">: {service.name}</span>
+                </Button>
+              </Reveal>
+            )
+          })}
+        </div>
 
-      <FeatureBreakdownSection
-        id="what-we-run"
-        heading="What we set up and support"
-        subheading="The core categories most businesses start with."
-        items={[
-          {
-            icon: HardDrive,
-            title: 'File storage and sharing',
-            description:
-              'Self-hosted alternatives to cloud drive subscriptions, with the same sync and sharing experience your team already expects.',
-          },
-          {
-            icon: MessagesSquare,
-            title: 'Team communication and docs',
-            description:
-              "Chat, wikis, and shared documents that live on your own infrastructure instead of a third party's.",
-          },
-          {
-            icon: Database,
-            title: 'Business and CRM tooling',
-            description:
-              "Client records, invoicing, and line-of-business software you can extend, instead of waiting on a vendor's roadmap.",
-          },
-          {
-            icon: Users,
-            title: 'Analytics without third-party tracking',
-            description:
-              "Understand how your site or app is used without handing every visitor's data to an ad network.",
-          },
-        ]}
-        variant="checklist"
-      />
+        <Text className="mx-auto mt-12 max-w-2xl text-center text-effuse-parchment/80">
+          Run a salon or barbershop? We&apos;re also building{' '}
+          <Link
+            href="/products/lumina"
+            className="text-effuse-teal underline underline-offset-2"
+          >
+            Lumina
+          </Link>
+          , open-source software for exactly that.
+        </Text>
+      </SectionContainer>
 
-      <ToolShowcaseSection tools={SHOWCASE_TOOLS} />
-
-      {/*
-        This used to be two back-to-back blocks — a "How engagements work"
-        pricing placeholder and a "Ready to own your stack?" final CTA —
-        each with its own "get in touch" button pointed at the same anchor.
-        Jeremy flagged the same repetition here as on the Lumina page.
-        Folded into one: there's no fixed package yet, and that's now said
-        inside the closing CTA's own description rather than a section of
-        its own above it.
-      */}
       <FinalCTASection
-        heading="Ready to own your stack?"
-        description="Every business's stack is different, so there's no fixed package: setup is scoped to what you're moving, and ongoing management is a monthly retainer sized to what we run for you. Tell us what you're paying for today — the first conversation is free, with no obligation."
-        primaryCta={{
-          label: 'Get in touch',
-          href: '/#contact',
-        }}
+        heading="Not sure which you need?"
+        description="Most conversations start with one problem: a bill that keeps rising, a site that doesn't work for everyone, or a brand that doesn't say what you do. Tell us what it is. The first conversation is free, with no obligation."
+        primaryCta={{ label: 'Get in touch', href: '/#contact' }}
       />
-    </ProductPageTemplate>
+    </>
   )
 }

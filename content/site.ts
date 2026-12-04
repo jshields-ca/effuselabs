@@ -64,7 +64,7 @@ export const brand = {
    * had already moved away from, waiting for the next component to pick up.
    */
   description:
-    'Effuse Labs builds accessible software for small businesses: Lumina, an open-source platform for salons and barbershops now in development, and self-hosted, open-source tools we set up, host and manage for businesses that would rather own their software than rent it.',
+    'Effuse Labs builds accessible software for small businesses: Lumina, open-source booking software for salons and barbershops now in development; self-hosted, open-source tools we set up, host and manage for businesses that would rather own their software than rent it; and brand and website work built to accessibility standards.',
 } as const
 
 export const contact = {
@@ -89,10 +89,17 @@ export const footerGroups: FooterLinkGroup[] = [
     links: [{ label: 'Lumina', href: '/products/lumina' }],
   },
   {
+    heading: 'Services',
+    links: [
+      { label: 'Self-hosting & support', href: '/services/self-hosting' },
+      { label: 'Brand & web', href: '/services/brand-and-web' },
+      { label: 'All services', href: '/services' },
+    ],
+  },
+  {
     heading: 'Company',
     links: [
       { label: 'About', href: '/about' },
-      { label: 'Services', href: '/services' },
       { label: 'Contact', href: '/#contact' },
     ],
   },

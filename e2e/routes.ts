@@ -18,6 +18,16 @@ export const ROUTES = [
   { path: '/products/lumina', name: 'Lumina product page', card: 'lumina' },
   { path: '/about', name: 'about', card: 'about' },
   { path: '/services', name: 'services', card: 'services' },
+  {
+    path: '/services/self-hosting',
+    name: 'self-hosting service',
+    card: 'selfHosting',
+  },
+  {
+    path: '/services/brand-and-web',
+    name: 'brand and web service',
+    card: 'brandAndWeb',
+  },
   { path: '/privacy', name: 'privacy', card: 'privacy' },
   { path: '/terms', name: 'terms', card: 'terms' },
   { path: '/accessibility', name: 'accessibility', card: 'accessibility' },

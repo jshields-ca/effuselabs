@@ -44,8 +44,8 @@ const VALID_TOKENS = new Set([
   'effuse-light-grey',
   'effuse-white',
   'lumina-gold',
-  'lumina-coral',
-  'lumina-teal',
+  'lumina-gold-deep',
+  'lumina-ink',
   'lumina-gradient-start',
   'lumina-gradient-end',
   'success',
@@ -72,6 +72,9 @@ const KNOWN_PHANTOMS = [
   'sl-magenta',
   'sl-bg-dark',
   'sl-bg-light',
+  // Lumina retired coral and its deep teal in its own rebuild (P2).
+  'lumina-coral',
+  'lumina-teal',
 ]
 
 const UTILITY_PREFIXES =
