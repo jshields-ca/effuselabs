@@ -6,11 +6,13 @@ import {
   PhilosophySection,
 } from '@/components/sections'
 import { services } from '@/content/services'
-import { contact } from '@/content/site'
+import { localSwim } from '@/content/localswim'
+import { contact, repos } from '@/content/site'
 import {
   AccentBar,
   Button,
   Card,
+  Eyebrow,
   Grid,
   GridItem,
   H2,
@@ -21,6 +23,7 @@ import {
   Text,
 } from '@/components/ui'
 import { Check } from 'lucide-react'
+import Image from 'next/image'
 import { FirstLight } from '@/components/product/FirstLight'
 
 export default function Home() {
@@ -132,6 +135,44 @@ export default function Home() {
                 </div>
               </div>
             </Card>
+
+            {/*
+              LocalSwim is a collaboration, so it sits below the product
+              rather than beside it: smaller, in the firm's teal, and labelled
+              as shared work. A plain article, not a Card, because Card's
+              lift and pointer cursor suggest the whole block is clickable.
+              Copy and its sources: content/localswim.ts.
+            */}
+            <article
+              id="localswim"
+              className="flex flex-col gap-6 rounded-lg border border-surface-border bg-surface-base p-8 sm:flex-row sm:items-start sm:gap-8"
+            >
+              <Image
+                src="/brand/localswim-mark.svg"
+                alt=""
+                width={72}
+                height={72}
+                className="flex-shrink-0"
+              />
+              <div>
+                <Eyebrow className="mb-2 text-effuse-teal">
+                  Collaboration
+                </Eyebrow>
+                <H3 className="mb-4 text-effuse-parchment">{localSwim.name}</H3>
+                <Text className="mb-4 max-w-3xl text-effuse-parchment">
+                  {localSwim.summary}
+                </Text>
+                <Text className="mb-4 max-w-3xl text-effuse-parchment">
+                  {localSwim.role}
+                </Text>
+                <Text className="mb-6 text-body-sm text-effuse-parchment/70">
+                  {localSwim.status}
+                </Text>
+                <Button variant="secondary" size="sm" href={repos.localSwim}>
+                  Follow LocalSwim on GitHub
+                </Button>
+              </div>
+            </article>
           </div>
         </Reveal>
       </SectionContainer>
