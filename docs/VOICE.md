@@ -7,8 +7,9 @@ the copy that is live now, the homepage, `/services/self-hosting` and
 `/services/brand-and-web`, because that copy is where the voice actually
 settled.
 
-Lumina has its own voice, in `LUMINA_PRODUCT_STYLEGUIDE.md`. This document is
-for the firm.
+Lumina has its own voice, in
+[its own repository](https://github.com/effuselabs/lumina/blob/main/docs/voice.md).
+This document is for the firm.
 
 ---
 
@@ -153,9 +154,10 @@ without preaching.
   be said plainly and once, then shown everywhere. Frame it as something we
   build into every product and every tool we choose or set up for a client,
   with our own sites and products reflecting it.
-- **AI-assisted development**: open and unembarrassed. We use AI tools to
-  build faster and test more; a person reads, tests and answers for every line
-  that ships. Never sell it as magic and never hide it.
+- **AI-assisted development**: open and unembarrassed. AI tools
+  write much of our code, and a person doesn't read every line. Every change
+  has to pass automated checks, and Jeremy decides what we build and answers
+  for what ships. Never claim more review than that, never sell it as magic and never hide it.
 - **Learning on the bleeding edge**: framed as curiosity with discipline: we
   try new tools early and keep learning, but recommend only software that is
   mature and well supported, and test every setup before a client relies on

@@ -27,7 +27,7 @@ export default function AccessibilityPage() {
       <div>
         <H2 className="text-effuse-parchment">Standard we target</H2>
         <Text>
-          This site is built to meet WCAG 2.1 Level AA. That&apos;s checked
+          This site is built to meet WCAG 2.2 Level AA. That&apos;s checked
           automatically, not just claimed: every colour pairing used for text on
           this site is measured for contrast, and the build fails if one falls
           short. Every colour, shape and font comes from a single source, so a

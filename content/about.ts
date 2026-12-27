@@ -41,7 +41,7 @@ export const principles: Principle[] = [
   },
   {
     title: 'AI-assisted, human-accountable.',
-    copy: 'We use AI tools to write, test and review code faster than a firm our size otherwise could. A person reads, tests and answers for every line that ships. We’ll always tell you how something was built.',
+    copy: 'We use AI tools to write, test and review code faster than a firm our size otherwise could. AI tools write much of our code, and a person doesn’t read every line. Every change has to pass automated checks, and Jeremy decides what we build and answers for what ships. We’ll always tell you how something was built.',
   },
 ]
 

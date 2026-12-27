@@ -1,4 +1,6 @@
+import { SectionContainer } from '@/components/layout'
 import ProductPageTemplate from '@/components/product/ProductPageTemplate'
+import { Text } from '@/components/ui'
 import { brand } from '@/lib/design/tokens'
 import {
   FeatureBreakdownSection,
@@ -27,6 +29,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 /*
  * Draft copy throughout, for Jeremy's review: service descriptions carry
@@ -286,9 +289,23 @@ export default function ServicesPage() {
           'Updates, backups and monitoring handled for you',
           'Leave any time, with everything — no lock-in, including to us',
           'Canadian hosting available',
-          'Works alongside Lumina, or entirely on its own',
         ]}
       />
+
+      {/* uselumina.app sends owners here when they ask how they'd get Lumina. */}
+      <SectionContainer id="salons" background="deep" padding="sm">
+        <Text className="mx-auto max-w-5xl text-body-lg text-effuse-parchment">
+          Run a salon or barbershop? Lumina isn&apos;t ready for real clients
+          yet. When it is, we plan to host it for you.{' '}
+          <Link
+            href="/products/lumina#early-access"
+            className="text-effuse-teal underline underline-offset-4"
+          >
+            Ask about early access
+          </Link>
+          .
+        </Text>
+      </SectionContainer>
 
       <ScenarioSection
         heading="Made for businesses without an IT department"

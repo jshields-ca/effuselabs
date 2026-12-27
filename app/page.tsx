@@ -82,11 +82,10 @@ export default function Home() {
                 <div>
                   <H3 className="mb-4 text-effuse-parchment">Lumina</H3>
                   <Text className="mb-6 text-effuse-parchment leading-relaxed font-normal">
-                    Booking, clients and staff for salons and barbershops.
+                    Booking and front-desk software for salons and barbershops.
                     Lumina is open source and free to run yourself, with managed
                     hosting and support from us planned for salons that would
-                    rather not. It&apos;s pre-release and being rebuilt in the
-                    open.
+                    rather not. It&apos;s in pre-release, and built in the open.
                   </Text>
                   <ul className="space-y-2 mb-6">
                     {[

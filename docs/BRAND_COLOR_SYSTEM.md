@@ -62,4 +62,6 @@ knowing:
 
 - [Effuse Labs brand style guide](./EFFUSELABS_BRAND_STYLEGUIDE.md) — logo,
   typography, voice, imagery
-- [Lumina product style guide](./LUMINA_PRODUCT_STYLEGUIDE.md)
+- Lumina's [voice](https://github.com/effuselabs/lumina/blob/main/docs/voice.md)
+  and [visual language](https://github.com/effuselabs/lumina/blob/main/docs/visual-language.md),
+  in its own repository

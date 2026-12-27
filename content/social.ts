@@ -55,8 +55,9 @@ export const shareCards = {
   },
   lumina: {
     eyebrow: 'Lumina · by Effuse Labs',
-    title: 'Booking, clients and staff for salons and barbershops',
-    alt: 'Lumina by Effuse Labs — Booking, clients and staff for salons and barbershops',
+    // A non-breaking hyphen, so no line ends on "front-".
+    title: 'Booking and front‑desk software for salons and barbershops',
+    alt: 'Lumina by Effuse Labs — Booking and front-desk software for salons and barbershops',
     variant: 'lumina',
   },
   /*
