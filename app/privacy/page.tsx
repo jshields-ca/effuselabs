@@ -43,18 +43,29 @@ export default function PrivacyPage() {
       </div>
 
       <div>
+        <H2 className="text-effuse-parchment">
+          Lumina&apos;s early-access form
+        </H2>
+        <Text>
+          The early-access form on the Lumina page asks for your name, email
+          address, salon name (if you give one), and how your front desk works
+          today. We use it to reply to you about Lumina.
+        </Text>
+      </div>
+
+      <div>
         <H2 className="text-effuse-parchment">Third parties</H2>
         <Text>
           This site is hosted on Vercel, which processes traffic on our behalf
           under its own privacy commitments. Analytics, including session replay
           and heatmaps, runs on Umami, self-hosted on infrastructure we control
           — that data does not pass through or get shared with a third-party
-          analytics vendor. Messages sent through the contact form are delivered
-          using Resend, an email delivery service — it processes your name,
-          email address, business (if provided) and message solely to send that
-          message to us. None of Vercel, Umami, or Resend gets to do anything
-          else with your information, and we don&apos;t share it with anyone
-          beyond that.
+          analytics vendor. Messages sent through the contact form or the
+          early-access form are delivered using Resend, an email delivery
+          service — it processes your name, email address, business (if
+          provided) and message solely to send that message to us. None of
+          Vercel, Umami, or Resend gets to do anything else with your
+          information, and we don&apos;t share it with anyone beyond that.
         </Text>
       </div>
 

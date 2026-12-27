@@ -1,8 +1,12 @@
 import { contact } from '@/content/site'
+import {
+  composeContactMessage,
+  type ContactMessage,
+} from '@/lib/contactMessage'
 import { NextResponse } from 'next/server'
 
 /*
- * Sends the homepage contact form via Resend's HTTP API rather than adding
+ * Sends the homepage contact form and Lumina's early-access form via Resend's HTTP API rather than adding
  * the `resend` npm package — this is one `fetch` call, and avoiding the
  * dependency means this route compiles and type-checks with zero footprint
  * until a real key exists.
@@ -10,8 +14,8 @@ import { NextResponse } from 'next/server'
  * Per CLAUDE.md non-negotiable #3 ("no secrets at import time"), the API key
  * is read from `process.env` inside the handler, not at module scope, so a
  * build or a request with no key configured never throws — it degrades to a
- * 503, and `ContactForm.tsx` falls back to opening the visitor's own mail
- * client. Adding the actual Resend account and API key is Jeremy's call
+ * 503, and the forms fall back to opening the visitor's own mail client
+ * (lib/hooks/useContactSubmit.ts). Adding the actual Resend account and API key is Jeremy's call
  * (CLAUDE.md: adding a paid dependency or service isn't mine to decide
  * silently) — this route is inert until `RESEND_API_KEY` is set in Vercel
  * and `effuse.io` is verified as a sending domain in Resend.
@@ -19,16 +23,12 @@ import { NextResponse } from 'next/server'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-interface ContactPayload {
-  name: string
-  email: string
-  business?: string
-  message: string
-}
-
-function isValidPayload(body: unknown): body is ContactPayload {
+function isValidPayload(body: unknown): body is ContactMessage {
   if (typeof body !== 'object' || body === null) return false
-  const { name, email, business, message } = body as Record<string, unknown>
+  const { name, email, business, message, topic } = body as Record<
+    string,
+    unknown
+  >
   return (
     typeof name === 'string' &&
     name.trim().length > 0 &&
@@ -36,7 +36,8 @@ function isValidPayload(body: unknown): body is ContactPayload {
     EMAIL_RE.test(email) &&
     typeof message === 'string' &&
     message.trim().length > 0 &&
-    (business === undefined || typeof business === 'string')
+    (business === undefined || typeof business === 'string') &&
+    (topic === undefined || topic === 'lumina')
   )
 }
 
@@ -57,23 +58,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'invalid_fields' }, { status: 400 })
   }
 
-  const { name, email, business, message } = body
-  const businessLine = business?.trim() || null
-
-  const subject = businessLine
-    ? `New enquiry from ${name} (${businessLine})`
-    : `New enquiry from ${name}`
-
-  const text = [
-    message,
-    '',
-    '---',
-    `Name: ${name}`,
-    `Email: ${email}`,
-    businessLine ? `Business: ${businessLine}` : null,
-  ]
-    .filter((line): line is string => line !== null)
-    .join('\n')
+  const { subject, text } = composeContactMessage(body)
 
   const resendResponse = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -84,7 +69,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from: 'Effuse Labs <hello@effuse.io>',
       to: contact.email,
-      reply_to: email,
+      reply_to: body.email,
       subject,
       text,
     }),
