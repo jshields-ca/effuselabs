@@ -1,13 +1,9 @@
 'use client'
 
 import { Button, Text } from '@/components/ui'
-import { contact } from '@/content/site'
-import {
-  EARLY_ACCESS_OPT_IN,
-  EARLY_ACCESS_QUESTION,
-} from '@/lib/contactMessage'
+import { EARLY_ACCESS_QUESTION } from '@/lib/contactMessage'
 import { useContactSubmit } from '@/lib/hooks/useContactSubmit'
-import React, { useEffect, useId, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { FormField } from './FormField'
 
 /*
@@ -16,22 +12,22 @@ import { FormField } from './FormField'
  * "wrestling with" and never mentioned Lumina, so neither they nor the inbox
  * could tell what the message was about.
  *
- * The opt-in starts unticked and has to stay that way: under Canada's
- * anti-spam law an inquiry only counts as consent for six months, and a box
- * that arrives ticked isn't consent at all.
+ * It doesn't ask to email people when early access opens. A request for that
+ * consent has to carry a mailing address (CRTC 2012-548), and the site has
+ * none to show yet.
  */
 const EarlyAccessForm: React.FC = () => {
-  const optInId = useId()
-  const optInHintId = useId()
   const sentRef = useRef<HTMLDivElement>(null)
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [salon, setSalon] = useState('')
   const [frontDesk, setFrontDesk] = useState('')
-  const [updates, setUpdates] = useState(false)
   const { status, submit } = useContactSubmit()
 
+  // No name in the thank-you: session replay masks what people type, not the
+  // text on the page, and recordings aren't meant to identify anyone.
+  //
   // The form, and the button that had focus, are gone once it's sent. Moving
   // focus to what replaced them keeps a keyboard or screen reader in place.
   useEffect(() => {
@@ -47,11 +43,8 @@ const EarlyAccessForm: React.FC = () => {
         className="rounded-lg border border-surface-border bg-surface-raised p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-effuse-teal"
       >
         <Text className="text-effuse-parchment">
-          Thanks, {name.trim().split(' ')[0]}. Your message about Lumina is on
-          its way.{' '}
-          {updates
-            ? 'We’ll email you when early access opens.'
-            : 'We’ll be in touch soon.'}
+          Thanks. Your message about Lumina is on its way. We&apos;ll be in
+          touch soon.
         </Text>
       </div>
     )
@@ -67,7 +60,6 @@ const EarlyAccessForm: React.FC = () => {
           business: salon,
           message: frontDesk,
           topic: 'lumina',
-          updates,
         })
       }}
       className="space-y-4"
@@ -99,32 +91,6 @@ const EarlyAccessForm: React.FC = () => {
         rows={5}
         placeholder="e.g. a paper book, a booking app, mostly phone calls"
       />
-
-      <div className="flex items-start gap-3 py-2">
-        <input
-          id={optInId}
-          type="checkbox"
-          checked={updates}
-          onChange={e => setUpdates(e.target.checked)}
-          aria-describedby={optInHintId}
-          className="mt-0.5 h-6 w-6 flex-shrink-0 accent-effuse-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-effuse-teal focus-visible:ring-offset-2 focus-visible:ring-offset-surface-deep"
-        />
-        <div>
-          <label
-            htmlFor={optInId}
-            className="block font-medium text-effuse-parchment"
-          >
-            {EARLY_ACCESS_OPT_IN}
-          </label>
-          <p
-            id={optInHintId}
-            className="mt-1 text-body-sm text-effuse-parchment/70"
-          >
-            From Effuse Labs, in {contact.location}. Change your mind any time
-            by writing to {contact.email}.
-          </p>
-        </div>
-      </div>
 
       <Button
         type="submit"

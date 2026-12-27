@@ -24,7 +24,10 @@ export default function PrivacyPage() {
           aggregate map of where visitors click most — so we can see where the
           site is confusing or slow, not just that it is. If you email us or
           fill out a contact form, we receive whatever you send us — name, email
-          address, business (if you give one), and message content.
+          address, business (if you give one), and message content. The
+          early-access form on the Lumina page asks for your name, email
+          address, salon name (if you give one), and how your front desk works
+          today. We use it to reply to you about Lumina.
         </Text>
       </div>
 
@@ -49,12 +52,12 @@ export default function PrivacyPage() {
           under its own privacy commitments. Analytics, including session replay
           and heatmaps, runs on Umami, self-hosted on infrastructure we control
           — that data does not pass through or get shared with a third-party
-          analytics vendor. Messages sent through the contact form are delivered
-          using Resend, an email delivery service — it processes your name,
-          email address, business (if provided) and message solely to send that
-          message to us. None of Vercel, Umami, or Resend gets to do anything
-          else with your information, and we don&apos;t share it with anyone
-          beyond that.
+          analytics vendor. Messages sent through the contact form or the
+          early-access form are delivered using Resend, an email delivery
+          service — it processes your name, email address, business (if
+          provided) and message solely to send that message to us. None of
+          Vercel, Umami, or Resend gets to do anything else with your
+          information, and we don&apos;t share it with anyone beyond that.
         </Text>
       </div>
 

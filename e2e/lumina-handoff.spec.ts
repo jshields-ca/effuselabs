@@ -6,8 +6,7 @@ import { composeContactMessage } from '../lib/contactMessage'
  *
  * Early access used to drop a salon owner at the homepage's general form,
  * which never mentioned Lumina. These pin what replaced it: a form that knows
- * what it's about, consent that is only ever given on purpose, and the
- * addresses uselumina.app links back to.
+ * what it's about, and the addresses uselumina.app links back to.
  */
 
 const PAGE = '/products/lumina'
@@ -37,14 +36,12 @@ test('early access is asked for on the page, marked as Lumina’s', async ({
     .getByLabel('How does your front desk work today?')
     .fill('A paper book.')
 
-  // Consent has to be the visitor's own act, so the box can't arrive ticked.
-  const optIn = form.getByLabel('Email me when early access opens.')
-  await expect(optIn).not.toBeChecked()
-  await optIn.check()
   await form.getByRole('button', { name: 'Ask about early access' }).click()
 
   const confirmation = page.locator('#early-access').getByRole('status')
-  await expect(confirmation).toContainText('when early access opens')
+  await expect(confirmation).toContainText('about Lumina is on its way')
+  // Session replay records page text, so the visitor's name stays out of it.
+  await expect(confirmation).not.toContainText('Ana')
   await expect(confirmation).toBeFocused()
   expect(sent).toEqual({
     name: 'Ana Test',
@@ -52,34 +49,22 @@ test('early access is asked for on the page, marked as Lumina’s', async ({
     business: 'Test Salon',
     message: 'A paper book.',
     topic: 'lumina',
-    updates: true,
   })
 })
 
-test('the message names Lumina and records the answer on consent', () => {
+test('the message names Lumina', () => {
   const message = {
     name: 'Ana Test',
     email: 'ana@example.com',
     business: 'Test Salon',
     message: 'A paper book.',
   }
-  const at = new Date('2027-01-02T03:04:05Z')
 
-  const yes = composeContactMessage(
-    { ...message, topic: 'lumina', updates: true },
-    at
-  )
-  expect(yes.subject).toBe('Lumina early access: Ana Test (Test Salon)')
-  expect(yes.text).toContain('Yes, box ticked')
-  expect(yes.text).toContain('2027-01-02T03:04:05.000Z')
+  const lumina = composeContactMessage({ ...message, topic: 'lumina' })
+  expect(lumina.subject).toBe('Lumina early access: Ana Test (Test Salon)')
+  expect(lumina.text).toContain('How does your front desk work today?')
 
-  const no = composeContactMessage(
-    { ...message, topic: 'lumina', updates: false },
-    at
-  )
-  expect(no.text).toContain('No, box left unticked')
-
-  const general = composeContactMessage(message, at)
+  const general = composeContactMessage(message)
   expect(general.subject).toBe('New enquiry from Ana Test (Test Salon)')
   expect(general.text).not.toContain('Lumina')
 })

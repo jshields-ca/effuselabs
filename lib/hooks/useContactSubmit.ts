@@ -37,7 +37,7 @@ export function useContactSubmit() {
     }
 
     setStatus('idle')
-    const { subject, text } = composeContactMessage(message, new Date())
+    const { subject, text } = composeContactMessage(message)
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(text)}`

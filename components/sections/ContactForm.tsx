@@ -9,6 +9,9 @@ import { FormField } from './FormField'
  * The firm's general contact form. How it sends, and what happens when it
  * can't, is in lib/hooks/useContactSubmit.ts. Lumina's early-access form
  * (EarlyAccessForm.tsx) shares that and the fields.
+ *
+ * The thank-you leaves the visitor's name out: session replay masks what
+ * people type, but not text on the page.
  */
 const ContactForm: React.FC = () => {
   const [name, setName] = useState('')
@@ -24,8 +27,7 @@ const ContactForm: React.FC = () => {
         className="mx-auto max-w-xl rounded-lg border border-surface-border bg-surface-raised p-8 text-center"
       >
         <Text className="text-effuse-parchment">
-          Thanks, {name.split(' ')[0] || 'there'} — your message is on its way.
-          We&apos;ll be in touch soon.
+          Thanks. Your message is on its way. We&apos;ll be in touch soon.
         </Text>
       </div>
     )

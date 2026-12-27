@@ -14,21 +14,17 @@ export interface ContactMessage {
   message: string
   /** Set by the early-access form on Lumina's page; absent for the firm's. */
   topic?: 'lumina'
-  /**
-   * Whether the sender ticked "Email me when early access opens". Only
-   * meaningful with a `topic`. Recorded as a plain yes or no either way,
-   * because this email is the only record of the consent.
-   */
-  updates?: boolean
 }
 
 export const EARLY_ACCESS_QUESTION = 'How does your front desk work today?'
-export const EARLY_ACCESS_OPT_IN = 'Email me when early access opens.'
 
-export function composeContactMessage(
-  { name, email, business, message, topic, updates }: ContactMessage,
-  sentAt: Date
-): { subject: string; text: string } {
+export function composeContactMessage({
+  name,
+  email,
+  business,
+  message,
+  topic,
+}: ContactMessage): { subject: string; text: string } {
   const businessName = business?.trim() || null
   const from = businessName ? `${name} (${businessName})` : name
 
@@ -43,8 +39,6 @@ export function composeContactMessage(
           `Name: ${name}`,
           `Email: ${email}`,
           businessName ? `Salon: ${businessName}` : null,
-          `“${EARLY_ACCESS_OPT_IN}”: ${updates ? 'Yes, box ticked' : 'No, box left unticked'}`,
-          `Sent: ${sentAt.toISOString()}`,
         ]
       : [
           message,

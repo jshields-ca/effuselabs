@@ -25,7 +25,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function isValidPayload(body: unknown): body is ContactMessage {
   if (typeof body !== 'object' || body === null) return false
-  const { name, email, business, message, topic, updates } = body as Record<
+  const { name, email, business, message, topic } = body as Record<
     string,
     unknown
   >
@@ -37,8 +37,7 @@ function isValidPayload(body: unknown): body is ContactMessage {
     typeof message === 'string' &&
     message.trim().length > 0 &&
     (business === undefined || typeof business === 'string') &&
-    (topic === undefined || topic === 'lumina') &&
-    (updates === undefined || typeof updates === 'boolean')
+    (topic === undefined || topic === 'lumina')
   )
 }
 
@@ -59,7 +58,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'invalid_fields' }, { status: 400 })
   }
 
-  const { subject, text } = composeContactMessage(body, new Date())
+  const { subject, text } = composeContactMessage(body)
 
   const resendResponse = await fetch('https://api.resend.com/emails', {
     method: 'POST',
