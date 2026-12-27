@@ -82,11 +82,10 @@ export default function Home() {
                 <div>
                   <H3 className="mb-4 text-effuse-parchment">Lumina</H3>
                   <Text className="mb-6 text-effuse-parchment leading-relaxed font-normal">
-                    Booking, clients and staff for salons and barbershops.
+                    Booking and front-desk software for salons and barbershops.
                     Lumina is open source and free to run yourself, with managed
                     hosting and support from us planned for salons that would
-                    rather not. It&apos;s pre-release and being rebuilt in the
-                    open.
+                    rather not. It&apos;s in pre-release, and built in the open.
                   </Text>
                   <ul className="space-y-2 mb-6">
                     {[
@@ -94,6 +93,8 @@ export default function Home() {
                       'Front-desk calendar with check-in, rebook and move',
                       '“Today” for owners, “My day” for each stylist',
                       'Safe on a shared front-desk screen',
+                      'Payments recorded with tax and tips, and the till counted at close',
+                      'Bring your client list in, and take everything out if you leave',
                     ].map(item => (
                       <li key={item} className="flex items-center">
                         <Check

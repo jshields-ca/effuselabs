@@ -37,9 +37,8 @@ export default function TermsPage() {
         <H2 className="text-effuse-parchment">Intellectual property</H2>
         <Text>
           The site&apos;s design, brand, and written content belong to Effuse
-          Labs. Lumina&apos;s source code is released under its own open-source
-          licence (AGPL-3.0) once published — that licence, not this page,
-          governs what you can do with the code.
+          Labs. Lumina&apos;s source code is published under the AGPL-3.0. That
+          licence, not this page, governs what you can do with the code.
         </Text>
       </div>
 

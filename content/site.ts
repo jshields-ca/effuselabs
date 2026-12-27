@@ -79,6 +79,19 @@ export const contact = {
 } as const
 
 /**
+ * Each product's own site. What Lumina does and where it stands is said
+ * there, once; this site covers who builds it and why, and links across.
+ */
+export const productSites = {
+  lumina: {
+    home: 'https://uselumina.app',
+    /* Both ids are on section headings in Lumina's app/page.tsx. */
+    status: 'https://uselumina.app/#where-it-stands',
+    planned: 'https://uselumina.app/#planned',
+  },
+} as const
+
+/**
  * Footer columns.
  *
  * Deliberately short. The previous footer advertised Careers, News, an API
@@ -92,7 +105,10 @@ export const contact = {
 export const footerGroups: FooterLinkGroup[] = [
   {
     heading: 'Products',
-    links: [{ label: 'Lumina', href: '/products/lumina' }],
+    links: [
+      { label: 'Lumina', href: productSites.lumina.home },
+      { label: 'Why we’re building it', href: '/products/lumina' },
+    ],
   },
   {
     heading: 'Services',
@@ -142,18 +158,6 @@ export const socialLinks: SocialLink[] = [
  * links the account behind it. Same confirmed account as `socialLinks`.
  */
 export const xHandle = '@effuselabs'
-
-/**
- * Each product's own site. What Lumina does and where it stands is said
- * there, once; this site covers who builds it and why, and links across.
- */
-export const productSites = {
-  lumina: {
-    home: 'https://uselumina.app',
-    /* The id is on the section's heading in Lumina's app/page.tsx. */
-    status: 'https://uselumina.app/#where-it-stands',
-  },
-} as const
 
 /**
  * Per-product repo links — confirmed real, same source as socialLinks above.

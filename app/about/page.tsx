@@ -156,9 +156,9 @@ export default function AboutPage() {
                   <Link href="/products/lumina" className={linkClass}>
                     <strong>Lumina</strong>
                   </Link>
-                  : open-source booking, client and staff software for salons
-                  and barbershops, being built in the open. Free to run
-                  yourself.
+                  : open-source booking and front-desk software for salons and
+                  barbershops, in pre-release, and built in the open. Free to
+                  run yourself.
                 </Text>
               </li>
               <li>
