@@ -31,7 +31,7 @@ export const metadata: Metadata = pageMetadata({
 const OPEN_SOURCE_BENEFITS = [
   {
     title: 'Your records stay yours',
-    copy: 'Bookings and client details live in a database you control. When you run your own copy, no price change or cancelled plan can take them away.',
+    copy: 'Bookings and client details live in a database you control. When you run your own copy, no price change or cancelled plan can take them away. And you can take everything out in files a spreadsheet opens.',
   },
   {
     title: 'It can’t be taken away',
@@ -83,11 +83,10 @@ export default function LuminaProductPage() {
               {shareCards.lumina.title}
             </H1>
             <Text className="mb-10 max-w-2xl text-body-lg text-effuse-parchment">
-              Lumina is open source, so a salon can run its own copy instead of
-              renting someone else&apos;s. It&apos;s free to run yourself, and
-              we plan to offer managed hosting and support for salons that would
-              rather not. It&apos;s in active development, and built in the
-              open.
+              Lumina is open-source software a salon can run for itself instead
+              of renting. It&apos;s free to run yourself, and we plan to offer
+              managed hosting and support for salons that would rather not.
+              It&apos;s in active development, and built in the open.
             </Text>
             <div className="flex flex-col gap-4 sm:flex-row">
               <Button
@@ -141,15 +140,8 @@ export default function LuminaProductPage() {
                 Lumina is the other way round. One place for the front desk,
                 built around how a salon actually runs its day. And a salon can
                 run its own copy, keep its own data, and decide where both live.
-                We test it against WCAG AA as we build, and what&apos;s left
-                before launch is listed in the{' '}
-                <a
-                  href={`${repos.lumina}/blob/main/docs/PLAN.md`}
-                  className="text-lumina-gold underline underline-offset-4"
-                >
-                  public plan
-                </a>
-                .
+                We test it against WCAG AA as we build, and we&apos;ll publish
+                how accessible it is before launch.
               </Text>
             </div>
           </div>
@@ -164,7 +156,14 @@ export default function LuminaProductPage() {
             href={productSites.lumina.status}
             className="text-lumina-gold underline underline-offset-4"
           >
-            See what works and what&apos;s next
+            See what works today
+          </a>{' '}
+          and{' '}
+          <a
+            href={productSites.lumina.planned}
+            className="text-lumina-gold underline underline-offset-4"
+          >
+            what&apos;s planned
           </a>
           .
         </Text>

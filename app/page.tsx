@@ -93,6 +93,8 @@ export default function Home() {
                       'Front-desk calendar with check-in, rebook and move',
                       '“Today” for owners, “My day” for each stylist',
                       'Safe on a shared front-desk screen',
+                      'Payments recorded with tax and tips, and the till counted at close',
+                      'Bring your client list in, and take everything out if you leave',
                     ].map(item => (
                       <li key={item} className="flex items-center">
                         <Check

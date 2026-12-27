@@ -85,8 +85,9 @@ export const contact = {
 export const productSites = {
   lumina: {
     home: 'https://uselumina.app',
-    /* The id is on the section's heading in Lumina's app/page.tsx. */
+    /* Both ids are on section headings in Lumina's app/page.tsx. */
     status: 'https://uselumina.app/#where-it-stands',
+    planned: 'https://uselumina.app/#planned',
   },
 } as const
 
