@@ -24,10 +24,7 @@ export default function PrivacyPage() {
           aggregate map of where visitors click most — so we can see where the
           site is confusing or slow, not just that it is. If you email us or
           fill out a contact form, we receive whatever you send us — name, email
-          address, business (if you give one), and message content. The
-          early-access form on the Lumina page asks for your name, email
-          address, salon name (if you give one), and how your front desk works
-          today. We use it to reply to you about Lumina.
+          address, business (if you give one), and message content.
         </Text>
       </div>
 
@@ -42,6 +39,17 @@ export default function PrivacyPage() {
           form. Contact information is used only to respond to you — we
           don&apos;t sell it, rent it, or use it for marketing you haven&apos;t
           asked for.
+        </Text>
+      </div>
+
+      <div>
+        <H2 className="text-effuse-parchment">
+          Lumina&apos;s early-access form
+        </H2>
+        <Text>
+          The early-access form on the Lumina page asks for your name, email
+          address, salon name (if you give one), and how your front desk works
+          today. We use it to reply to you about Lumina.
         </Text>
       </div>
 
