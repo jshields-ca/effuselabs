@@ -144,6 +144,18 @@ export const socialLinks: SocialLink[] = [
 export const xHandle = '@effuselabs'
 
 /**
+ * Each product's own site. What Lumina does and where it stands is said
+ * there, once; this site covers who builds it and why, and links across.
+ */
+export const productSites = {
+  lumina: {
+    home: 'https://uselumina.app',
+    /* The id is on the section's heading in Lumina's app/page.tsx. */
+    status: 'https://uselumina.app/#where-it-stands',
+  },
+} as const
+
+/**
  * Per-product repo links — confirmed real, same source as socialLinks above.
  * Lives here rather than inline on the product page so any future page that
  * wants to point at the repo (About, footer) reads from one place.

@@ -1,22 +1,19 @@
 import { SectionContainer } from '@/components/layout'
 import { FirstLight } from '@/components/product/FirstLight'
-import { LuminaHorizon } from '@/components/product/LuminaHorizon'
-import { FeatureBreakdownSection, FinalCTASection } from '@/components/sections'
-import { AccentBar, Button, H1, H2, Reveal, Text } from '@/components/ui'
-import { luminaFrontDesk, luminaPhases } from '@/content/lumina'
-import { repos } from '@/content/site'
+import { EarlyAccessForm } from '@/components/sections'
+import {
+  AccentBar,
+  Button,
+  H1,
+  H2,
+  LuminousField,
+  Reveal,
+  Text,
+} from '@/components/ui'
+import { productSites, repos } from '@/content/site'
 import { shareCards } from '@/content/social'
 import { emission } from '@/lib/design/tokens'
 import { pageMetadata } from '@/lib/metadata'
-import {
-  CalendarClock,
-  CalendarDays,
-  EyeOff,
-  LayoutDashboard,
-  Palette,
-  PhoneCall,
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -46,21 +43,11 @@ const OPEN_SOURCE_BENEFITS = [
   },
 ]
 
-/* One icon per front-desk feature, in content/lumina.ts order. */
-const FRONT_DESK_ICONS: LucideIcon[] = [
-  CalendarClock,
-  PhoneCall,
-  CalendarDays,
-  LayoutDashboard,
-  Palette,
-  EyeOff,
-]
-
 /*
- * Lumina's page, rewritten against the product's own plan (content/lumina.ts
- * says where each line comes from). The structure follows what a salon owner
- * needs to know about software that isn't finished: what it is, what works,
- * what doesn't yet, where it's going, and what it will cost them to own.
+ * Effuse Labs' half of Lumina's story: who builds it and why, what open
+ * source means for a salon, and how to ask for early access. What Lumina does
+ * and where it stands is on uselumina.app and only there. This page used to
+ * repeat both, and its copy of the status was behind within weeks.
  *
  * Lumina's colours here are its own, gold on ink with First Light, not the
  * gold → coral it wore before its rebuild. The page still sits inside the
@@ -102,11 +89,16 @@ export default function LuminaProductPage() {
               active development, and built in the open.
             </Text>
             <div className="flex flex-col gap-4 sm:flex-row">
-              <Button variant="primary" size="lg" href="/#contact">
-                Ask about early access
+              <Button
+                variant="primary"
+                size="lg"
+                href={productSites.lumina.home}
+                sameTab
+              >
+                See Lumina
               </Button>
-              <Button variant="secondary" size="lg" href={repos.lumina}>
-                Follow it on GitHub
+              <Button variant="secondary" size="lg" href="#early-access">
+                Ask about early access
               </Button>
             </div>
           </div>
@@ -157,24 +149,21 @@ export default function LuminaProductPage() {
         </Reveal>
       </SectionContainer>
 
-      <FeatureBreakdownSection
-        id="front-desk"
-        background="raised"
-        heading="What Lumina is built to do"
-        subheading="The front desk first, because that's where a salon's day actually happens."
-        items={luminaFrontDesk.map((feature, index) => ({
-          ...feature,
-          icon: FRONT_DESK_ICONS[index] ?? CalendarDays,
-        }))}
-        variant="grid"
-      />
+      <SectionContainer id="where-it-stands" background="raised" padding="sm">
+        <Text className="mx-auto max-w-5xl text-body-lg text-effuse-parchment">
+          Lumina is in pre-release, and not ready for a salon&apos;s real
+          clients yet.{' '}
+          <a
+            href={productSites.lumina.status}
+            className="text-lumina-gold underline underline-offset-4"
+          >
+            See what works and what&apos;s next
+          </a>
+          .
+        </Text>
+      </SectionContainer>
 
-      <LuminaHorizon
-        phases={luminaPhases}
-        planHref={`${repos.lumina}/blob/main/docs/PLAN.md`}
-      />
-
-      <SectionContainer id="open-source" background="raised" padding="xl">
+      <SectionContainer id="open-source" background="base" padding="xl">
         <Reveal>
           <div className="mx-auto mb-12 max-w-3xl">
             <AccentBar size="md" variant="lumina" className="mb-6" />
@@ -208,15 +197,37 @@ export default function LuminaProductPage() {
             </Link>{' '}
             for small businesses.
           </Text>
+          <div className="mx-auto mt-10 max-w-3xl">
+            <Button variant="secondary" href={repos.lumina}>
+              Follow it on GitHub
+            </Button>
+          </div>
         </Reveal>
       </SectionContainer>
 
-      <FinalCTASection
-        heading="Interested in early access?"
-        description="Lumina is in active development. Tell us about your salon or barbershop and how your front desk works today, and we'll let you know when early access opens. Questions are welcome too."
-        primaryCta={{ label: 'Ask about early access', href: '/#contact' }}
-        secondaryCta={{ label: 'Follow it on GitHub', href: repos.lumina }}
-      />
+      <SectionContainer
+        id="early-access"
+        background="deep"
+        padding="xl"
+        className="relative isolate overflow-hidden"
+      >
+        <LuminousField intensity="section" />
+        <Reveal className="relative z-10">
+          <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[1fr_1.2fr]">
+            <div>
+              <AccentBar size="md" variant="lumina" className="mb-6" />
+              <H2 className="mb-6 text-effuse-parchment">
+                Interested in early access?
+              </H2>
+              <Text className="text-effuse-parchment">
+                Tell us about your salon or barbershop and how your front desk
+                works today. Questions are welcome too.
+              </Text>
+            </div>
+            <EarlyAccessForm />
+          </div>
+        </Reveal>
+      </SectionContainer>
     </>
   )
 }

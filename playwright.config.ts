@@ -39,12 +39,12 @@ export default defineConfig({
      */
     {
       name: 'chromium',
-      testMatch: /(smoke|rendered-contrast|a11y)\.spec\.ts/,
+      testMatch: /(smoke|rendered-contrast|a11y|lumina-handoff)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], launchOptions },
     },
     {
       name: 'mobile',
-      testMatch: /(smoke|rendered-contrast|a11y)\.spec\.ts/,
+      testMatch: /(smoke|rendered-contrast|a11y|lumina-handoff)\.spec\.ts/,
       use: { ...devices['Pixel 7'], launchOptions },
     },
 

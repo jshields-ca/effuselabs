@@ -7,7 +7,7 @@ import {
 } from '@/components/sections'
 import { services } from '@/content/services'
 import { localSwim } from '@/content/localswim'
-import { contact, repos } from '@/content/site'
+import { contact, productSites, repos } from '@/content/site'
 import {
   AccentBar,
   Button,
@@ -107,13 +107,18 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <Button
-                    variant="primary"
-                    href="/products/lumina"
-                    aria-label="Learn more about Lumina"
-                  >
-                    Learn More About Lumina
-                  </Button>
+                  <div className="flex flex-col gap-4 sm:flex-row">
+                    <Button
+                      variant="primary"
+                      href={productSites.lumina.home}
+                      sameTab
+                    >
+                      See Lumina
+                    </Button>
+                    <Button variant="secondary" href="/products/lumina">
+                      Why we&apos;re building it
+                    </Button>
+                  </div>
                 </div>
                 {/*
                   The real Lumina mark, replacing the generic Lightbulb icon
@@ -274,7 +279,7 @@ export default function Home() {
           {/*
             Submits to /api/contact (Resend, once RESEND_API_KEY is set) and
             falls back to a mailto: handoff if that isn't configured yet or
-            the request fails — see components/sections/ContactForm.tsx and
+            the request fails — see lib/hooks/useContactSubmit.ts and
             app/api/contact/route.ts.
           */}
           <ContactForm />

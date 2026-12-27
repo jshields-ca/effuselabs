@@ -9,6 +9,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   size?: ButtonSize
   href?: string
+  /** Opens an external `href` in this tab. For our own products' sites. */
+  sameTab?: boolean
   children: React.ReactNode
 }
 
@@ -58,7 +60,15 @@ function isInternal(href: string): boolean {
  */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { variant = 'primary', size = 'md', href, children, className, ...props },
+    {
+      variant = 'primary',
+      size = 'md',
+      href,
+      sameTab = false,
+      children,
+      className,
+      ...props
+    },
     ref
   ) => {
     const classes = cn(BASE, VARIANTS[variant], SIZES[size], className)
@@ -79,8 +89,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <a
           href={href}
           className={classes}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(sameTab ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
           {...anchorProps}
         >
           {children}
